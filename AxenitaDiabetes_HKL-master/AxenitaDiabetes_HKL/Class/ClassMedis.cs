@@ -84,6 +84,7 @@ namespace AxenitaDiabetes_HKL.Class
                     }
                     else
                     {
+                        
                         // error
                     }
                     if (mediPatient.Any()) { break; }

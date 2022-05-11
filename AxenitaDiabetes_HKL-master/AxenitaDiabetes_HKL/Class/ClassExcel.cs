@@ -171,8 +171,8 @@ namespace AxenitaDiabetes_HKL.Class
             }
             catch (Exception )
             {
-
-                //throw;
+                //toDo: hier noch die Alternative einsetzen, zb Fehlerlog --dh. müsste ein Logbuch erstellt werden
+                //throw; 
             }
         }
         public static void setValue3(string sheetName, int row, string fieldRange, string value)
@@ -186,6 +186,7 @@ namespace AxenitaDiabetes_HKL.Class
             }
             catch (Exception )
             {
+                //toDo: hier noch die Alternative einsetzen, zb Fehlerlog --dh. müsste ein Logbuch erstellt werden
 
                 //throw;
             }
@@ -201,6 +202,7 @@ namespace AxenitaDiabetes_HKL.Class
             }
             catch (Exception )
             {
+                //toDo: hier noch die Alternative einsetzen, zb Fehlerlog --dh. müsste ein Logbuch erstellt werden
 
                 //throw;
             }
@@ -213,6 +215,9 @@ namespace AxenitaDiabetes_HKL.Class
             }
             catch (System.Exception )
             {
+                //toDo: hier noch die Alternative einsetzen, zb Fehlerlog --dh. müsste ein Logbuch erstellt werden
+
+
             }
         }
     }

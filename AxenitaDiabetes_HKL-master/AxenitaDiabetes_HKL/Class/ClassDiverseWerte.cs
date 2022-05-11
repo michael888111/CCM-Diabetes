@@ -16,14 +16,16 @@ namespace AxenitaDiabetes_HKL.Class
             ClassPointer.w100.UpdateLabelContent("GetSetLetzteBehandlung");
             if (dbType == "R16")
             {
-                var invoice = AxenitaData_R16.Class.ClassDiverseWerte.GetLetzteBehandlung(source_instance_id);
+                var invoices = AxenitaData_R16.Class.ClassDiverseWerte.GetLetzteBehandlung(source_instance_id);
                 for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
                 {
                     var patId = patientenListe[i].patientId;
-                    var invPatient = invoice.Where(d => d.patient_id == patId).OrderByDescending(o => o.treatment_to_datetime);
-                    if (invPatient.Any())
+                    var invPatient = invoices.Where(invoice => invoice.patient_id == patId) //=> math. Fkt.: wenn eine Invoice die pat.ID hat -> dann ist es gut
+                        .OrderByDescending(o => o.treatment_to_datetime)
+                        .FirstOrDefault(); //wenn es keine passenden Werte gibt, gib null zurück
+                    if (invPatient != null)  //Any ist eine Vereinfachung von grösser-gleich bzw. kleiner-gleich -->prüft ab ob es einen Wert gefunden hat
                     {
-                        ClassExcel.setValueDate2("1. Datenerfassung", i, "colLetzteBehandlung", invPatient.First().treatment_to_datetime);
+                        ClassExcel.setValueDate2("1. Datenerfassung", i, "colLetzteBehandlung", invPatient.treatment_to_datetime);
                     }
                 }
             }
