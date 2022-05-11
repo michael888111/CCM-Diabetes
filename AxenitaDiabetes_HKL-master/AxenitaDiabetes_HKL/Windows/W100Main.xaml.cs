@@ -24,14 +24,14 @@ namespace AxenitaDiabetes_HKL.Windows
         private void ButtonHKL_Click(object sender, RoutedEventArgs e)
         {
             var backgroundworker = new BackgroundWorker();
-            backgroundworker.DoWork += backgroundWorker2_DoWork;
+            backgroundworker.DoWork += ProcessHKLData;
             backgroundworker.RunWorkerAsync();
         }
 
         private void ButtonDiabetes_Click(object sender, RoutedEventArgs e)
         {
             var backgroundworker = new BackgroundWorker();
-            backgroundworker.DoWork += backgroundWorker1_DoWork;
+            backgroundworker.DoWork += ProcessDiabetesData;
             backgroundworker.RunWorkerAsync();
         }
         public void UpdateLabelContent(string newContent)
@@ -41,7 +41,7 @@ namespace AxenitaDiabetes_HKL.Windows
             Dispatcher.Invoke(new UpdateLabelDelegate(this.labelStatus.SetValue), DispatcherPriority.Background, ContentProperty, msgStatus);
         }
 
-        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)  // --> Diabetes
+        private void ProcessDiabetesData(object sender, DoWorkEventArgs e)  // --> Diabetes aufrufen
         {
             currentStandort = "Wil";  
             ClassPointer.w100.UpdateLabelContent("Start");
@@ -50,12 +50,12 @@ namespace AxenitaDiabetes_HKL.Windows
 
             currentStandort = "Kloten";
             ClassPointer.w100.UpdateLabelContent("Start");
-            ClassCreateExcelDiabetes.GetDataCreateExcel(currentStandort, 2021);
+            ClassCreateExcelDiabetes.GetDataCreateExcel(currentStandort, 2021);  //Klasse CreateExcel aufrufen (Excel-Blatt)
             ClassPointer.w100.UpdateLabelContent("End");
 
 
         }
-        private void backgroundWorker2_DoWork(object sender, DoWorkEventArgs e) // --> HKL
+        private void ProcessHKLData(object sender, DoWorkEventArgs e) // --> HKL
         {
             currentStandort = "Wattwil";
             ClassPointer.w100.UpdateLabelContent("Start");

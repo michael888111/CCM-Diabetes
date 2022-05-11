@@ -14,13 +14,13 @@ namespace AxenitaDiabetes_HKL.Class
         {
             try
             {
-                string startupPath = Environment.CurrentDirectory;
+                string startupPath = Environment.CurrentDirectory;  //Folder CurrentDirectory - dort läuft das Programm
                 string filePath = startupPath + "//Excel//DiabetesDatenStandort2021.xlsm";
                 ClassExcel.startExcelSession();
                 ClassExcel.openWorkbook(filePath);
 
                 var standortDetail = DatabaseImport.DatabaseImport.GetHandle().t100Standort.First(d => d.StandortName == standort);
-                var guid = Guid.Parse(standortDetail.Source_instance_id.ToString());
+                var guid = standortDetail.Source_instance_id ?? Guid.Empty; //Guid.Parse(standortDetail.Source_instance_id.ToString()); //Parse - convert Datatypes into another types
                 var databaseType = "";
                 if (standortDetail.TargetDatabase.EndsWith("R16"))
                 {

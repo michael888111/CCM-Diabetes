@@ -16,7 +16,7 @@ namespace AxenitaDiabetes_HKL.Class
 {
     class ClassPatienten
     {
-         public static List<ClassData.CurrentPatient> GetPatientenDiabetes(string standort, string databaseType, Guid source_instance_id,int currentYear)
+         public static List<ClassData.CurrentPatient> GetPatientenDiabetes(string standort, string databaseType, Guid source_instance_id,int currentYear)  //hier werden Daten gelesen und id Struktur eingelesen
          {
             var patienten2 = new List<ClassData.CurrentPatient>();
             if (databaseType == "R16")

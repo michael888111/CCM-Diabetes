@@ -12,11 +12,15 @@ namespace AxenitaData_R16.Class
         public static List<ClassData.CurrentPatient> GetDiabetesPatienten(string standort, string databaseType, Guid source_instance_id, int currentYear)
         {
             {
-                var invDia1 = Data.DatabaseR16.GetHandle().invoice_data_diagnosis.Where(d => d.source_instance_id == source_instance_id && (d.code == "F1" || d.code == "t90" ));   
+                var invDia1 = Data.DatabaseR16.GetHandle().invoice_data_diagnosis.
+                    Where(d => d.source_instance_id == source_instance_id &&
+                        (d.code == "F1" || d.code == "t90" ));       //todo: hier evtl. weiter einschränken, weil möglicherweise zu viele Patienten ausgspuckt werden -- s. auch Oerlikon
                 DateTime startDate = new DateTime(currentYear - 1, 12, 31);
                 DateTime endDate = new DateTime(currentYear + 1, 1, 1);
-                var patient1 = Data.DatabaseR16.GetHandle().patient.Where(d => d.source_instance_id == source_instance_id);
-                var person1 = Data.DatabaseR16.GetHandle().person.Where(d => d.source_instance_id == source_instance_id);
+                var patient1 = Data.DatabaseR16.GetHandle().patient.
+                    Where(d => d.source_instance_id == source_instance_id);
+                var person1 = Data.DatabaseR16.GetHandle().person.
+                    Where(d => d.source_instance_id == source_instance_id);
 
                 var therapyHist2 = AxenitaData_R16.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
                 var therapyHist3 = therapyHist2.Where(d => d.product_atc.StartsWith("A10A") || d.product_atc.StartsWith("A10B"));

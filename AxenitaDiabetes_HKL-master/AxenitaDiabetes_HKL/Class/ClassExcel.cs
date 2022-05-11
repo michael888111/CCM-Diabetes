@@ -14,13 +14,13 @@ namespace AxenitaDiabetes_HKL.Class
         public static string namesWithinWorkbook;
         public static void startExcelSession()
         {
-            app = new Application();
-            app.ScreenUpdating = false;
+            app = new Application();  //Excel Applikation 
+            app.ScreenUpdating = false;  //BIldschirmwechsel/Blinken abschalten
         }
         public static void closeExcelSession()
         {
             app.ScreenUpdating = true;
-            app.Quit();
+            app.Quit();  //Excelblätter schliessen durch Quit weil sonst zuviele offen bleiben und Performance fressen
         }
         public static void openWorkbook(string path)
         {
