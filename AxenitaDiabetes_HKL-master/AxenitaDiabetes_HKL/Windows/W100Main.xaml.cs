@@ -39,6 +39,11 @@ namespace AxenitaDiabetes_HKL.Windows
 
         private void ButtonDiabetes_Click(object sender, RoutedEventArgs e)
         {
+            if (Zentrum.SelectedItem is null) 
+            {
+                MessageBox.Show("Zentrum muss selektiert werden.");
+                return; // dann geht es hier nicht weiter - die Methode wird als abgeschlossen betrachtet.
+            } 
             string selectedCenter = Zentrum.SelectedItem.ToString(); //es ist ein Objekt --> daher ToString definieren da wir hier den Namen benötigen
             //var jahr = Jahr.Text;
             int jahr;
