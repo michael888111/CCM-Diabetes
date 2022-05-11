@@ -125,8 +125,13 @@ namespace AxenitaDiabetes_HKL.Class
                 Worksheet actSheet = actualBook.Sheets[sheetName];
                 var curCol = actualBook.Names.Item(fieldRange).RefersToRange.Column;
                 var curRow = actualBook.Names.Item("firstPatientRow").RefersToRange.Row;
-                var current = ClassUtil.getNumber(actSheet.Cells[curRow + row, curCol].Value);
-                actSheet.Cells[curRow + row, curCol] = current + 1;
+                int currentValue;
+                if (!int.TryParse(actSheet.Cells[curRow + row, curCol].Value, out currentValue) )
+                    {
+                    currentValue = 0;
+                }
+               // var current = ClassUtil.getNumber(actSheet.Cells[curRow + row, curCol].Value);
+                actSheet.Cells[curRow + row, curCol] = currentValue + 1;
             }
             catch (Exception ex)
             {
