@@ -105,6 +105,7 @@
     <Compile Include="DatabaseImport\t100Standort.cs">
       <DependentUpon>ModelAxenitaImport.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\YearCenterModel.cs" />
     <Compile Include="ViewModel\ClassPointer.cs" />
     <Compile Include="Windows\W100Main.xaml.cs" />
     <Compile Include="App.xaml.cs">

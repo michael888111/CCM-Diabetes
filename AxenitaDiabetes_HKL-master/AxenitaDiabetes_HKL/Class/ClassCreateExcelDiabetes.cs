@@ -9,7 +9,14 @@ using System.Windows;
 namespace AxenitaDiabetes_HKL.Class
 {
     class ClassCreateExcelDiabetes
+    
+    
     {
+        static public List<string> GetAllCenters()
+        {
+            var standorteDetails = DatabaseImport.DatabaseImport.GetHandle().t100Standort.Select(s => s.StandortName).ToList();
+            return standorteDetails; //Lesevorgang der Datenbank - dh. ist hier return erforderlich
+        }
         static public void GetDataCreateExcel(string standort, int currentYear)
         {
             try

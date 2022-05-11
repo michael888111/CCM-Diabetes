@@ -1,4 +1,5 @@
 ﻿using AxenitaDiabetes_HKL.Class;
+using AxenitaDiabetes_HKL.Models;
 using AxenitaDiabetes_HKL.ViewModel;
 using System;
 using System.ComponentModel;
@@ -19,20 +20,35 @@ namespace AxenitaDiabetes_HKL.Windows
         {
             ClassPointer.w100 = this;
             InitializeComponent();
+            Zentrum.ItemsSource = ClassCreateExcelDiabetes.GetAllCenters();
+           
         }
 
         private void ButtonHKL_Click(object sender, RoutedEventArgs e)
         {
+            int jahr;
+            if (!int.TryParse(Jahr.Text, out jahr))  //! --> if not
+            {
+                jahr = DateTime.Now.Year;  //wenn die Eingabe falsch ist, dann vom aktuellen Datum das Jahr nehmen!
+            }
             var backgroundworker = new BackgroundWorker();
             backgroundworker.DoWork += ProcessHKLData;
-            backgroundworker.RunWorkerAsync();
+            //backgroundworker.RunWorkerAsync();
+            backgroundworker.RunWorkerAsync(argument: jahr);
         }
 
         private void ButtonDiabetes_Click(object sender, RoutedEventArgs e)
         {
+            string selectedCenter = Zentrum.SelectedItem.ToString(); //es ist ein Objekt --> daher ToString definieren da wir hier den Namen benötigen
+            //var jahr = Jahr.Text;
+            int jahr;
+            if (!int.TryParse(Jahr.Text, out jahr))  //! --> if not
+            {
+                jahr = DateTime.Now.Year;  //wenn die Eingabe falsch ist, dann vom aktuellen Datum das Jahr nehmen!
+            }
             var backgroundworker = new BackgroundWorker();
             backgroundworker.DoWork += ProcessDiabetesData;
-            backgroundworker.RunWorkerAsync();
+            backgroundworker.RunWorkerAsync(argument:new YearCenterModel { Year = jahr, Center = selectedCenter});
         }
         public void UpdateLabelContent(string newContent)
         {
@@ -43,31 +59,38 @@ namespace AxenitaDiabetes_HKL.Windows
 
         private void ProcessDiabetesData(object sender, DoWorkEventArgs e)  // --> Diabetes aufrufen
         {
-            currentStandort = "Wil";  
+            var model = (YearCenterModel )e.Argument;  //Argument = property
+         //   currentStandort = "Wil";  
             ClassPointer.w100.UpdateLabelContent("Start");
-            ClassCreateExcelDiabetes.GetDataCreateExcel(currentStandort, 2021);
-            ClassPointer.w100.UpdateLabelContent("End");
+            ClassCreateExcelDiabetes.GetDataCreateExcel(model.Center, model.Year);
+           ClassPointer.w100.UpdateLabelContent("End");
 
+            /*
             currentStandort = "Kloten";
             ClassPointer.w100.UpdateLabelContent("Start");
-            ClassCreateExcelDiabetes.GetDataCreateExcel(currentStandort, 2021);  //Klasse CreateExcel aufrufen (Excel-Blatt)
+            ClassCreateExcelDiabetes.GetDataCreateExcel(currentStandort, jahr);  //Klasse CreateExcel aufrufen (Excel-Blatt)
             ClassPointer.w100.UpdateLabelContent("End");
-
+            */
 
         }
         private void ProcessHKLData(object sender, DoWorkEventArgs e) // --> HKL
         {
+            var jahr = (int)e.Argument;  //Argument = property
             currentStandort = "Wattwil";
             ClassPointer.w100.UpdateLabelContent("Start");
-            ClassCreateExcelHKL.GetDataCreateExcel(currentStandort, 2021);
+            ClassCreateExcelHKL.GetDataCreateExcel(currentStandort, jahr);
             ClassPointer.w100.UpdateLabelContent("End");
 
             currentStandort = "Wil";
             ClassPointer.w100.UpdateLabelContent("Start");
-            ClassCreateExcelHKL.GetDataCreateExcel(currentStandort, 2021);
+            ClassCreateExcelHKL.GetDataCreateExcel(currentStandort, jahr);
             ClassPointer.w100.UpdateLabelContent("End");
 
         }
 
+        private void Zentrum_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }
