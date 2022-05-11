@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="AxenitaReportImportModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="t100Standort">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StandortName" Type="varchar" MaxLength="50" />
+          <Property Name="Server" Type="varchar" MaxLength="50" />
+          <Property Name="ServerPort" Type="varchar" MaxLength="10" />
+          <Property Name="UserId" Type="varchar" MaxLength="50" />
+          <Property Name="UserPw" Type="varchar" MaxLength="50" />
+          <Property Name="DatabaseName" Type="varchar" MaxLength="50" />
+          <Property Name="Source_instance_id" Type="uniqueidentifier" />
+          <Property Name="isActive" Type="bit" />
+          <Property Name="Kostenstelle" Type="int" />
+          <Property Name="importNextNight" Type="bit" />
+          <Property Name="TargetDatabase" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityContainer Name="AxenitaReportImportModelStoreContainer">
+          <EntitySet Name="t100Standort" EntityType="Self.t100Standort" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AxenitaReportImportModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="t100Standort">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StandortName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Server" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ServerPort" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserPw" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DatabaseName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Source_instance_id" Type="Guid" />
+          <Property Name="isActive" Type="Boolean" />
+          <Property Name="Kostenstelle" Type="Int32" />
+          <Property Name="importNextNight" Type="Boolean" />
+          <Property Name="TargetDatabase" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="AxenitaReportImportEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="t100Standort" EntityType="Self.t100Standort" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AxenitaReportImportModelStoreContainer" CdmEntityContainer="AxenitaReportImportEntities">
+          <EntitySetMapping Name="t100Standort">
+            <EntityTypeMapping TypeName="AxenitaReportImportModel.t100Standort">
+              <MappingFragment StoreEntitySet="t100Standort">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="StandortName" ColumnName="StandortName" />
+                <ScalarProperty Name="Server" ColumnName="Server" />
+                <ScalarProperty Name="ServerPort" ColumnName="ServerPort" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="UserPw" ColumnName="UserPw" />
+                <ScalarProperty Name="DatabaseName" ColumnName="DatabaseName" />
+                <ScalarProperty Name="Source_instance_id" ColumnName="Source_instance_id" />
+                <ScalarProperty Name="isActive" ColumnName="isActive" />
+                <ScalarProperty Name="Kostenstelle" ColumnName="Kostenstelle" />
+                <ScalarProperty Name="importNextNight" ColumnName="importNextNight" />
+                <ScalarProperty Name="TargetDatabase" ColumnName="TargetDatabase" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Kein" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

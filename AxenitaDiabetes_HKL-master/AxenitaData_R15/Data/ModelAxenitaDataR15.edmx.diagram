@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="368deee7bb2748bcb36203c2eb4ce8d2" Name="Diagram1" ZoomLevel="33">
+        <EntityTypeShape EntityType="AxenitaReportProdModel.accounted_medical_benefit" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.guarantor" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.invoice" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.invoice_data_diagnosis" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.mandator" Width="1.5" PointX="6.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.organization" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.patient" Width="1.5" PointX="8.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.patient_diagnosis" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.treatment" Width="1.5" PointX="10.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.treatment_indication" Width="1.5" PointX="10.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.treatment_indication_item" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.person" Width="1.5" PointX="11.375" PointY="12.75" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.patient_custom_information" Width="1.5" PointX="13.375" PointY="6.75" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.therapy_history_entry" Width="1.5" PointX="13.375" PointY="9.75" />
+        <EntityTypeShape EntityType="AxenitaReportProdModel.patient_insurance_reference" Width="1.5" PointX="7.375" PointY="14.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

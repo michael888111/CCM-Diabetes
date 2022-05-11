@@ -1,0 +1,9 @@
+﻿<Application x:Class="AxenitaDiabetes_HKL.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AxenitaDiabetes_HKL"
+             StartupUri="Windows/W100Main.xaml">
+    <Application.Resources>
+         
+    </Application.Resources>
+</Application>
