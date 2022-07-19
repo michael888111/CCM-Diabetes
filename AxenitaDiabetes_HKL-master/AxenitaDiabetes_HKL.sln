@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AxenitaData_R15", "AxenitaD
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AxenitaData2", "AxenitaData2\AxenitaData2.csproj", "{8FBD961B-BC51-4AFB-B24D-DF33F738F5D4}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AxenitaData_R18b", "AxenitaData_R18b\AxenitaData_R18b.csproj", "{624426B3-29A7-4011-84D8-D3A054F47804}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AxenitaData_R18", "AxenitaData_R18\AxenitaData_R18.csproj", "{66491AD3-6F36-4420-AB8A-F2087977AB63}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +37,14 @@ Global
 		{8FBD961B-BC51-4AFB-B24D-DF33F738F5D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8FBD961B-BC51-4AFB-B24D-DF33F738F5D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8FBD961B-BC51-4AFB-B24D-DF33F738F5D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{624426B3-29A7-4011-84D8-D3A054F47804}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{624426B3-29A7-4011-84D8-D3A054F47804}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{624426B3-29A7-4011-84D8-D3A054F47804}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{624426B3-29A7-4011-84D8-D3A054F47804}.Release|Any CPU.Build.0 = Release|Any CPU
+		{66491AD3-6F36-4420-AB8A-F2087977AB63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66491AD3-6F36-4420-AB8A-F2087977AB63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66491AD3-6F36-4420-AB8A-F2087977AB63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66491AD3-6F36-4420-AB8A-F2087977AB63}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

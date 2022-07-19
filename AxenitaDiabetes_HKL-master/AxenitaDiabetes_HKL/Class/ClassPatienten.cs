@@ -1,7 +1,4 @@
-﻿
-
-
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +7,7 @@ using System.Windows;
 using AxenitaData2.Class;
 using AxenitaData_R16.Class;
 using AxenitaData_R15.Class;
+using AxenitaData_R18.Class;
 using AxenitaDiabetes_HKL.ViewModel;
 
 namespace AxenitaDiabetes_HKL.Class
@@ -23,6 +21,11 @@ namespace AxenitaDiabetes_HKL.Class
             {
                 ClassPointer.w100.UpdateLabelContent("R16 Diabetes Patienten suchen");
                 patienten2 = AxenitaData_R16.Class.ClassPatienten.GetDiabetesPatienten(standort, databaseType, source_instance_id, currentYear);
+            }
+            else if (databaseType == "R18")
+            {
+                ClassPointer.w100.UpdateLabelContent("R18 Diabetes Patienten suchen");
+                patienten2 = AxenitaData_R18.Class.ClassPatienten.GetDiabetesPatienten(standort, databaseType, source_instance_id, currentYear);
             }
             else
             {
@@ -61,6 +64,11 @@ namespace AxenitaDiabetes_HKL.Class
             {
                 ClassPointer.w100.UpdateLabelContent("R16 HKL Patienten suchen");
                 patienten2 = AxenitaData_R16.Class.ClassPatienten.GetHKLPatienten(standort, databaseType, source_instance_id, currentYear);
+            }
+            else if (databaseType == "R18")
+            {
+                ClassPointer.w100.UpdateLabelContent("R18 HKL Patienten suchen");
+                patienten2 = AxenitaData_R18.Class.ClassPatienten.GetHKLPatienten(standort, databaseType, source_instance_id, currentYear);
             }
             else
             {

@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{26569D35-8E61-411B-A88B-C454DEF81FD3}</ProjectGuid>
+    <ProjectGuid>{66491AD3-6F36-4420-AB8A-F2087977AB63}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>AxenitaData_R18</RootNamespace>
     <AssemblyName>AxenitaData_R18</AssemblyName>
@@ -35,8 +35,17 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -53,6 +62,7 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
       <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -61,6 +71,118 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Class\ClassDiverseWerte.cs" />
+    <Compile Include="Class\ClassMesswerte.cs" />
+    <Compile Include="Class\ClassPatienten.cs" />
+    <Compile Include="Data\accounted_medical_benefit.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\billing_contact.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\billing_treatment.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\DatabaseR18.cs" />
+    <Compile Include="Data\examination.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\examination_indication.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\guarantor.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\invoice.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\invoice_accounting_entry.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\invoice_credit.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\invoice_data_diagnosis.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\invoice_state_history.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\laboratory_catalog_item.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\mandator.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\medical_benefit.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\medical_case.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\medication_history_entry.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ModelAxenitaDataR18.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModelAxenitaDataR18.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ModelAxenitaDataR18.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ModelAxenitaDataR18.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ModelAxenitaDataR18.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\organization.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\patient.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\patient_custom_information.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\patient_diagnosis.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\patient_insurance_reference.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\person.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\referral.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\sysdiagrams.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\therapy_history_entry.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\treatment.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\treatment_indication.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\treatment_indication_item.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\unaccounted_medical_benefit.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\user.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Data\vaccination_history_entry.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -85,6 +207,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EntityDeploy Include="Data\ModelAxenitaDataR18.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>ModelAxenitaDataR18.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Data\ModelAxenitaDataR18.edmx.diagram">
+      <DependentUpon>ModelAxenitaDataR18.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -92,6 +222,27 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Data\ModelAxenitaDataR18.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>ModelAxenitaDataR18.Context.cs</LastGenOutput>
+      <DependentUpon>ModelAxenitaDataR18.edmx</DependentUpon>
+    </Content>
+    <Content Include="Data\ModelAxenitaDataR18.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ModelAxenitaDataR18.edmx</DependentUpon>
+      <LastGenOutput>ModelAxenitaDataR18.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AxenitaData2\AxenitaData2.csproj">
+      <Project>{8fbd961b-bc51-4afb-b24d-df33f738f5d4}</Project>
+      <Name>AxenitaData2</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

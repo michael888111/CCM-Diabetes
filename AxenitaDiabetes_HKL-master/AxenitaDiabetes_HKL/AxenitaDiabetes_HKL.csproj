@@ -187,6 +187,10 @@
       <Project>{57ec493d-e937-4b2a-b194-b981ccc12f02}</Project>
       <Name>AxenitaData_R16</Name>
     </ProjectReference>
+    <ProjectReference Include="..\AxenitaData_R18\AxenitaData_R18.csproj">
+      <Project>{66491ad3-6f36-4420-ab8a-f2087977ab63}</Project>
+      <Name>AxenitaData_R18</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

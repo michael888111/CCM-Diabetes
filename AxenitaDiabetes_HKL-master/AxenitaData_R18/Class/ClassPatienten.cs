@@ -5,24 +5,24 @@ using System.Text;
 using System.Threading.Tasks;
 using AxenitaData2.Class;
 
-namespace AxenitaData_R16.Class
+namespace AxenitaData_R18.Class
 {
     public class ClassPatienten
     {
         public static List<ClassData.CurrentPatient> GetDiabetesPatienten(string standort, string databaseType, Guid source_instance_id, int currentYear)
         {
             {
-                var invDia1 = Data.DatabaseR16.GetHandle().invoice_data_diagnosis.
+                var invDia1 = Data.DatabaseR18.GetHandle().invoice_data_diagnosis.
                     Where(d => d.source_instance_id == source_instance_id &&
                         (d.code == "F1" || d.code == "t90" ));       //todo: hier evtl. weiter einschränken, weil möglicherweise zu viele Patienten ausgspuckt werden -- s. auch Oerlikon
                 DateTime startDate = new DateTime(currentYear - 1, 12, 31);
                 DateTime endDate = new DateTime(currentYear + 1, 1, 1);
-                var patient1 = Data.DatabaseR16.GetHandle().patient.
+                var patient1 = Data.DatabaseR18.GetHandle().patient.
                     Where(d => d.source_instance_id == source_instance_id);
-                var person1 = Data.DatabaseR16.GetHandle().person.
+                var person1 = Data.DatabaseR18.GetHandle().person.
                     Where(d => d.source_instance_id == source_instance_id);
 
-                var therapyHist2 = AxenitaData_R16.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
+                var therapyHist2 = AxenitaData_R18.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
                 var therapyHist3 = therapyHist2.Where(d => d.product_atc.StartsWith("A10A") || d.product_atc.StartsWith("A10B"));
 
                 // Medis
@@ -50,7 +50,7 @@ namespace AxenitaData_R16.Class
                 //var test1 = th1.ToList();    // --> error
 
                 // Diagnose
-                var inv1 = from inv in Data.DatabaseR16.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
+                var inv1 = from inv in Data.DatabaseR18.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
                            join invDia in invDia1 on inv.invoice_id equals invDia.invoice_id
                            join patient2 in patient1 on inv.patient_id equals patient2.contact_id
                            join person2 in person1 on inv.patient_id equals person2.contact_id
@@ -78,8 +78,8 @@ namespace AxenitaData_R16.Class
                     .Select(g => g.First())
                     .OrderBy(o => o.Lastname).ThenBy (o=>o.Firstname).ToList();
 
-                var hpo = patienten2.Where(d => d.Lastname.StartsWith("A") );
-                patienten2 = hpo.ToList();
+                //var hpo = patienten2.Where(d => d.Lastname.StartsWith("A") );
+                //patienten2 = hpo.ToList();
                 var inv1a = inv1.ToList();
                 var th1a = th1.ToList();
                 for (int i = 0; i < patienten2.Count(); i++)   // merge diagnose codes
@@ -94,14 +94,14 @@ namespace AxenitaData_R16.Class
         public static List<ClassData.CurrentPatient> GetHKLPatienten(string standort, string databaseType, Guid source_instance_id, int currentYear)
         {
             {
-                var invDia1 = Data.DatabaseR16.GetHandle().invoice_data_diagnosis.Where(d => d.source_instance_id == source_instance_id && (d.code == "A1" || d.code == "A2" || d.code == "A3" ||
+                var invDia1 = Data.DatabaseR18.GetHandle().invoice_data_diagnosis.Where(d => d.source_instance_id == source_instance_id && (d.code == "A1" || d.code == "A2" || d.code == "A3" ||
                                d.code == "A4" || d.code == "A5" || d.code == "L1" || d.code == "L3"));   // sorry test .. muss in selber DB sein ...
                 DateTime startDate = new DateTime(currentYear - 1, 12, 31);
                 DateTime endDate = new DateTime(currentYear + 1, 1, 1);
-                var patient1 = Data.DatabaseR16.GetHandle().patient.Where(d => d.source_instance_id == source_instance_id);
-                var person1 = Data.DatabaseR16.GetHandle().person.Where(d => d.source_instance_id == source_instance_id);
+                var patient1 = Data.DatabaseR18.GetHandle().patient.Where(d => d.source_instance_id == source_instance_id);
+                var person1 = Data.DatabaseR18.GetHandle().person.Where(d => d.source_instance_id == source_instance_id);
 
-                var inv1 = from inv in Data.DatabaseR16.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
+                var inv1 = from inv in Data.DatabaseR18.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
                            join invDia in invDia1 on inv.invoice_id equals invDia.invoice_id
                            join patient2 in patient1 on inv.patient_id equals patient2.contact_id
                            join person2 in person1 on inv.patient_id equals person2.contact_id

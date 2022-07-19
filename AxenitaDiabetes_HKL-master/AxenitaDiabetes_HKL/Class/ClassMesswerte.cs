@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using AxenitaData_R16.Class;
+using AxenitaData_R18.Class;
 using AxenitaData2.Class;
 using AxenitaDiabetes_HKL.ViewModel;
 
@@ -20,6 +21,10 @@ namespace AxenitaDiabetes_HKL.Class
             if (dbType == "R16")
             {
                 messwerte = AxenitaData_R16.Class.ClassMesswerte.GetMesswerteLetzten2Jahre(currentYear, source_instance_id);
+            }
+            else if (dbType == "R18")
+            {
+                messwerte = AxenitaData_R18.Class.ClassMesswerte.GetMesswerteLetzten2Jahre(currentYear, source_instance_id);
             }
             else
             {
@@ -61,6 +66,10 @@ namespace AxenitaDiabetes_HKL.Class
             if (dbType == "R16")
             {
                 messwerte = AxenitaData_R16.Class.ClassMesswerte.GetMesswerteLetztesJahr(currentYear, source_instance_id);
+            }
+            else if (dbType == "R18")
+            {
+                messwerte = AxenitaData_R18.Class.ClassMesswerte.GetMesswerteLetztesJahr(currentYear, source_instance_id);
             }
             else
             {

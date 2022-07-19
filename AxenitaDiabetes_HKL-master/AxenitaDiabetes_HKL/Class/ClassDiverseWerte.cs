@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AxenitaData_R16.Class;
+using AxenitaData_R18.Class;
 using AxenitaData2.Class;
 using AxenitaDiabetes_HKL.ViewModel;
 
@@ -29,7 +30,21 @@ namespace AxenitaDiabetes_HKL.Class
                     }
                 }
             }
-            else
+            else if (dbType == "R18")
+            {
+                var invoice = AxenitaData_R18.Class.ClassDiverseWerte.GetLetzteBehandlung(source_instance_id);
+                for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
+                {
+                    var patId = patientenListe[i].patientId;
+                    var invPatient = invoice.Where(d => d.patient_id == patId).OrderByDescending(o => o.treatment_to_datetime);
+                    if (invPatient.Any())
+                    {
+                        ClassExcel.setValueDate2("1. Datenerfassung", i, "colLetzteBehandlung", invPatient.First().treatment_to_datetime);
+                    }
+                }
+
+            }
+             else
             {
                 var invoice = AxenitaData_R15.Class.ClassDiverseWerte.GetLetzteBehandlung(source_instance_id);
                 for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
@@ -50,6 +65,23 @@ namespace AxenitaDiabetes_HKL.Class
             if (dbType == "R16")
             {
                 var patCust = AxenitaData_R16.Class.ClassDiverseWerte.GetHausarzt(source_instance_id);
+
+                for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
+                {
+                    var patId = patientenListe[i].patientId;
+                    var patDetail = patCust.Where(d => d.patient_id == patId);
+                    if (patDetail.Any())
+                    {
+                        if (patDetail.First().value.Length > 2)
+                        {
+                            ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().value.Substring(0, 3));
+                        }
+                    }
+                }
+            }
+            else if (dbType == "R18")
+            {
+                var patCust = AxenitaData_R18.Class.ClassDiverseWerte.GetHausarzt(source_instance_id);
 
                 for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
                 {
@@ -107,6 +139,28 @@ namespace AxenitaDiabetes_HKL.Class
                     }
                 }
             }
+            else if (dbType == "R18")
+            {
+                var patIns = AxenitaData_R18.Class.ClassDiverseWerte.GetInsurance(source_instance_id);
+                var org = AxenitaData_R18.Class.ClassDiverseWerte.GetOrganization(source_instance_id);
+
+                for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
+                {
+                    var patId = patientenListe[i].patientId;
+                    var patDetail = from patIns1 in patIns.Where(d => d.patient_id == patId)
+                                    join org1 in org on patIns1.guarantor_id equals org1.contact_id
+                                    select new
+                                    {
+                                        org1.company_name,
+                                        patIns1.valid_from
+                                    };
+                    if (patDetail.OrderByDescending(o => o.valid_from).Any())
+                    {
+                        ClassExcel.setValue("1. Datenerfassung", i, "colKrankenkasse", patDetail.First().company_name);
+                    }
+                }
+
+            }
             else
             {
                 var patIns = AxenitaData_R15.Class.ClassDiverseWerte.GetInsurance(source_instance_id);
@@ -156,6 +210,29 @@ namespace AxenitaDiabetes_HKL.Class
                     }
                 }
         }
+            else if (dbType == "R18")
+            {
+                var accMedBenefit = AxenitaData_R18.Class.ClassDiverseWerte.GetAnzahlArztKontrollen(source_instance_id, currentYear);
+
+                var summary = from order in accMedBenefit
+                              group order by order.patient_nr into g
+                              select new
+                              {
+                                  PatientNr = g.FirstOrDefault().patient_nr,
+                                  Total = g.Count()
+                              };
+                var s1 = summary.ToList();
+
+                for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
+                {
+                    var patNr = patientenListe[i].patientNr;
+                    var patient2 = s1.Where(d => d.PatientNr == patNr).ToList();
+                    if (patient2.Any())
+                    {
+                        ClassExcel.setValue("1. Datenerfassung", i, "colAnzahl_Kontrollen_Arzt", patient2.First().Total.ToString());
+                    }
+                }
+            }
             else
             {
                 var accMedBenefit = AxenitaData_R15.Class.ClassDiverseWerte.GetAnzahlArztKontrollen(source_instance_id, currentYear);

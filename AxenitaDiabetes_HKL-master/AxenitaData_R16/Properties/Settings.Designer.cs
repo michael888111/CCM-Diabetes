@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AxenitaData_R16.Properties
+namespace AxenitaData_R18.Properties
 {
     
     

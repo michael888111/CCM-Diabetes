@@ -33,6 +33,10 @@ namespace AxenitaDiabetes_HKL.Class
                 {
                     databaseType = "R16";
                 }
+               else if (standortDetail.TargetDatabase.EndsWith("R18"))
+                {
+                    databaseType = "R18";
+                }
                 var patienten = ClassPatienten.GetPatientenDiabetes(standort, databaseType, guid, currentYear);
 
                 {

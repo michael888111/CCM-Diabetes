@@ -78,8 +78,8 @@ namespace AxenitaData_R16.Class
                     .Select(g => g.First())
                     .OrderBy(o => o.Lastname).ThenBy (o=>o.Firstname).ToList();
 
-                var hpo = patienten2.Where(d => d.Lastname.StartsWith("A") );
-                patienten2 = hpo.ToList();
+              //  var hpo = patienten2.Where(d => d.Lastname.StartsWith("A") );
+              //  patienten2 = hpo.ToList();
                 var inv1a = inv1.ToList();
                 var th1a = th1.ToList();
                 for (int i = 0; i < patienten2.Count(); i++)   // merge diagnose codes

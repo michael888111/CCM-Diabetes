@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AxenitaData_R16.Data
+namespace AxenitaData_R18.Data
 {
     using System;
     using System.Collections.Generic;

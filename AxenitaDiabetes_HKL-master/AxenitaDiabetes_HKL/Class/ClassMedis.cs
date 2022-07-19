@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using AxenitaData_R16.Class;
+using AxenitaData_R18.Class;
 using AxenitaData2.Class;
 using AxenitaDiabetes_HKL.ViewModel;
 
@@ -17,6 +18,12 @@ namespace AxenitaDiabetes_HKL.Class
             {
                 therapyHist2 = AxenitaData_R16.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
             }
+
+            else if (dbType == "R18")
+            {
+                therapyHist2 = AxenitaData_R18.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
+            }
+
             else
             {
                 therapyHist2 = AxenitaData_R15.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
