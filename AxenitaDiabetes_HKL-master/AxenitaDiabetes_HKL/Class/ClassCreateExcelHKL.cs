@@ -21,9 +21,9 @@ namespace AxenitaDiabetes_HKL.Class
                 var standortDetail = DatabaseImport.DatabaseImport.GetHandle().t100Standort.First(d => d.StandortName == standort);
                 var guid = Guid.Parse(standortDetail.Source_instance_id.ToString());
                 var databaseType = "";
-                if (standortDetail.TargetDatabase.EndsWith("R16"))
+                if (standortDetail.TargetDatabase.EndsWith("R18"))  //auf R18 umgeschrieben
                 {
-                    databaseType = "R16";
+                    databaseType = "R18";   //auf R18 umgeschrieben
                 }
 
                 var patienten = ClassPatienten.GetPatientenHKL(standort, databaseType, guid,currentYear);

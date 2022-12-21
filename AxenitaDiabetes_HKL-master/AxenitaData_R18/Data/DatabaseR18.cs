@@ -7,13 +7,13 @@ namespace AxenitaData_R18.Data
 {
     public class DatabaseR18
     {
-        private static AxenitaReportProdR18Entities axenitaAdmin;
+        private static AxenitaReportProdR18Entities1 axenitaAdmin;
 
-        public static AxenitaReportProdR18Entities GetHandle()
+        public static AxenitaReportProdR18Entities1 GetHandle()
         {
             if (axenitaAdmin == null)
             {
-                axenitaAdmin = new AxenitaReportProdR18Entities();
+                axenitaAdmin = new AxenitaReportProdR18Entities1();
                 axenitaAdmin.Database.CommandTimeout = 0;
             }
             return axenitaAdmin;

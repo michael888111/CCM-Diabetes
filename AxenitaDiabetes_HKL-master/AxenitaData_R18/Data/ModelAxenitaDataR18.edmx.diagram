@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="10e62d2967ef484bbe3329c33eced225" Name="Diagram1" ZoomLevel="36">
+      <Diagram DiagramId="10e62d2967ef484bbe3329c33eced225" Name="Diagram1" ZoomLevel="55">
         <EntityTypeShape EntityType="AxenitaReportProdR18Model.accounted_medical_benefit" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="AxenitaReportProdR18Model.billing_treatment" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="AxenitaReportProdR18Model.examination" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />

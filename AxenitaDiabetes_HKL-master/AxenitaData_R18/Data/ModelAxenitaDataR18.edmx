@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="AxenitaReportProdR18Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="AxenitaReportProdR18Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="accounted_medical_benefit">
           <Key>
             <PropertyRef Name="accounted_medical_benefit_id" />
@@ -184,10 +184,10 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="treatment_to_datetime" Type="datetime" />
           <Property Name="refund_kind" Type="varchar" MaxLength="255" />
           <Property Name="total_raw" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_amount_due" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_amount_paid" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="current_amount_due" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="current_amount_paid" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_amount_overpaid" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_dunning_fees" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="current_dunning_fees" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_dunning_status" Type="varchar" MaxLength="255" />
           <Property Name="current_invoice_status" Type="varchar" MaxLength="255" />
           <Property Name="latest_invoice_status_change_date" Type="date" />
@@ -338,7 +338,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="accounting_entry_valuta_date" Type="date" />
           <Property Name="accounting_entry_insertion_date" Type="datetime" />
           <Property Name="accounting_entry_operation" Type="varchar" MaxLength="255" />
-          <Property Name="accounting_entry_amount" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="accounting_entry_amount" Type="numeric" Precision="18" Scale="2" />
           <Property Name="accounting_entry_payment_method" Type="varchar" MaxLength="255" />
           <Property Name="accounting_entry_payment_source_type" Type="varchar" MaxLength="255" />
           <Property Name="accounting_entry_involved_credit_id" Type="uniqueidentifier" />
@@ -361,10 +361,10 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="treatment_to_datetime" Type="datetime" />
           <Property Name="refund_kind" Type="varchar" MaxLength="255" />
           <Property Name="total_raw" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_amount_due" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_amount_paid" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_amount_overpaid" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_dunning_fees" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="current_amount_due" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="current_amount_paid" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="current_amount_overpaid" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="current_dunning_fees" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_dunning_status" Type="varchar" MaxLength="255" />
           <Property Name="current_invoice_status" Type="varchar" MaxLength="255" />
           <Property Name="latest_invoice_status_change_date" Type="date" />
@@ -487,9 +487,9 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="payment_details_additional_invoice_text" Type="varchar" MaxLength="512" />
           <Property Name="payment_details_payment_term_text" Type="varchar" MaxLength="255" />
           <Property Name="payment_details_payment_term_in_days" Type="int" />
-          <Property Name="invoice_balance_total" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_uncovered_benefit" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_covered_benefit" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="invoice_balance_total" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_uncovered_benefit" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_covered_benefit" Type="numeric" Precision="18" Scale="2" />
           <Property Name="medical_case_no" Type="int" />
           <Property Name="medical_case_law" Type="varchar" MaxLength="255" />
           <Property Name="medical_case_external_reference_number" Type="varchar" MaxLength="255" />
@@ -527,9 +527,9 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="patient_number" Type="int" />
           <Property Name="patient_id" Type="uniqueidentifier" />
           <Property Name="patient_relation_id" Type="uniqueidentifier" />
-          <Property Name="original_amount" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="current_amount" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="used_amount" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="original_amount" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="current_amount" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="used_amount" Type="numeric" Precision="18" Scale="2" />
           <Property Name="credit_status" Type="varchar" MaxLength="255" />
           <Property Name="notes" Type="varchar" MaxLength="255" />
           <Property Name="created_ts" Type="datetime" />
@@ -1344,8 +1344,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
     FROM [dbo].[vaccination_history_entry] AS [vaccination_history_entry]</DefiningQuery>
           </EntitySet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="AxenitaReportProdR18Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -1514,10 +1513,10 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="treatment_to_datetime" Type="DateTime" Precision="3" />
           <Property Name="refund_kind" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="total_raw" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_amount_due" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_amount_paid" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="current_amount_due" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="current_amount_paid" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_amount_overpaid" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_dunning_fees" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="current_dunning_fees" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_dunning_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="current_invoice_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="latest_invoice_status_change_date" Type="DateTime" Precision="0" />
@@ -1668,7 +1667,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="accounting_entry_valuta_date" Type="DateTime" Precision="0" />
           <Property Name="accounting_entry_insertion_date" Type="DateTime" Precision="3" />
           <Property Name="accounting_entry_operation" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="accounting_entry_amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="accounting_entry_amount" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="accounting_entry_payment_method" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="accounting_entry_payment_source_type" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="accounting_entry_involved_credit_id" Type="Guid" />
@@ -1691,10 +1690,10 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="treatment_to_datetime" Type="DateTime" Precision="3" />
           <Property Name="refund_kind" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="total_raw" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_amount_due" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_amount_paid" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_amount_overpaid" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_dunning_fees" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="current_amount_due" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="current_amount_paid" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="current_amount_overpaid" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="current_dunning_fees" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_dunning_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="current_invoice_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="latest_invoice_status_change_date" Type="DateTime" Precision="0" />
@@ -1817,9 +1816,9 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="payment_details_additional_invoice_text" Type="String" MaxLength="512" FixedLength="false" Unicode="false" />
           <Property Name="payment_details_payment_term_text" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="payment_details_payment_term_in_days" Type="Int32" />
-          <Property Name="invoice_balance_total" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_uncovered_benefit" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_covered_benefit" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="invoice_balance_total" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_uncovered_benefit" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_covered_benefit" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="medical_case_no" Type="Int32" />
           <Property Name="medical_case_law" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="medical_case_external_reference_number" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
@@ -1857,9 +1856,9 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="patient_number" Type="Int32" />
           <Property Name="patient_id" Type="Guid" />
           <Property Name="patient_relation_id" Type="Guid" />
-          <Property Name="original_amount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="current_amount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="used_amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="original_amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="current_amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="used_amount" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="credit_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="notes" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="created_ts" Type="DateTime" Precision="3" />

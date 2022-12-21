@@ -148,7 +148,7 @@ namespace AxenitaDiabetes_HKL.Class
                 searchValues = new string[] { "Medikationskontrolle: Indikation und Interaktion" };
                 findMesswertSetExcelValue(searchValues, "equal", "colInteraktionsCheck", i, messwerte, patId, "YesNo");
                 // Blutdruck
-                messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "BDsyst" || d.analyseCode == "BDdiast" || d.analyseCode == "BD syst." || d.analyseCode == "BD diast."))
+                messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "BDsyst" || d.analyseCode == "BDdiast" || d.analyseCode == "BDsyst." || d.analyseCode == "BDdiast.")) //"BD syst." und "BD diast." vorläufig testweise rausnehmen ud ..ersetzen
                     .OrderBy (o=>o.analyseTime).ThenByDescending(o=>o.analyseCode);
                 var messwertPatient2 = messwertPatient.ToList();
                 if (messwertPatient2.Count() > 1)

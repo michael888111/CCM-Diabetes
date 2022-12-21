@@ -13,10 +13,10 @@ namespace AxenitaData_R18.Data
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class AxenitaReportProdR18Entities : DbContext
+    public partial class AxenitaReportProdR18Entities1 : DbContext
     {
-        public AxenitaReportProdR18Entities()
-            : base("name=AxenitaReportProdR18Entities")
+        public AxenitaReportProdR18Entities1()
+            : base("name=AxenitaReportProdR18Entities1")
         {
         }
     
@@ -26,19 +26,31 @@ namespace AxenitaData_R18.Data
         }
     
         public virtual DbSet<accounted_medical_benefit> accounted_medical_benefit { get; set; }
+        public virtual DbSet<billing_treatment> billing_treatment { get; set; }
+        public virtual DbSet<examination> examination { get; set; }
+        public virtual DbSet<examination_indication> examination_indication { get; set; }
         public virtual DbSet<guarantor> guarantor { get; set; }
         public virtual DbSet<invoice> invoice { get; set; }
+        public virtual DbSet<invoice_accounting_entry> invoice_accounting_entry { get; set; }
+        public virtual DbSet<invoice_credit> invoice_credit { get; set; }
         public virtual DbSet<invoice_data_diagnosis> invoice_data_diagnosis { get; set; }
+        public virtual DbSet<invoice_state_history> invoice_state_history { get; set; }
+        public virtual DbSet<laboratory_catalog_item> laboratory_catalog_item { get; set; }
         public virtual DbSet<mandator> mandator { get; set; }
+        public virtual DbSet<medical_benefit> medical_benefit { get; set; }
+        public virtual DbSet<medical_case> medical_case { get; set; }
         public virtual DbSet<organization> organization { get; set; }
         public virtual DbSet<patient> patient { get; set; }
         public virtual DbSet<patient_diagnosis> patient_diagnosis { get; set; }
         public virtual DbSet<person> person { get; set; }
+        public virtual DbSet<referral> referral { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<treatment> treatment { get; set; }
         public virtual DbSet<treatment_indication> treatment_indication { get; set; }
         public virtual DbSet<treatment_indication_item> treatment_indication_item { get; set; }
-
-      //  public virtual DbSet<organization> organization { get; set; }
+        public virtual DbSet<unaccounted_medical_benefit> unaccounted_medical_benefit { get; set; }
+        public virtual DbSet<user> user { get; set; }
+        public virtual DbSet<billing_contact> billing_contact { get; set; }
         public virtual DbSet<medication_history_entry> medication_history_entry { get; set; }
         public virtual DbSet<patient_custom_information> patient_custom_information { get; set; }
         public virtual DbSet<patient_insurance_reference> patient_insurance_reference { get; set; }
