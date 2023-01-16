@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data.Entity.Validation;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows; // test hpo
 
@@ -15,6 +16,7 @@ namespace AxenitaData_R18.Data
             {
                 axenitaAdmin = new AxenitaReportProdR18Entities1();
                 axenitaAdmin.Database.CommandTimeout = 0;
+                axenitaAdmin.Database.Log = s => Trace.WriteLine(s);
             }
             return axenitaAdmin;
         }

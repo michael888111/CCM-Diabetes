@@ -75,6 +75,7 @@
     <Compile Include="Class\ClassDiverseWerte.cs" />
     <Compile Include="Class\ClassMesswerte.cs" />
     <Compile Include="Class\ClassPatienten.cs" />
+    <Compile Include="Class\PatientDoctorMapping.cs" />
     <Compile Include="Data\accounted_medical_benefit.cs">
       <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
     </Compile>

@@ -132,7 +132,11 @@ namespace AxenitaDiabetes_HKL.Class
                 findMesswertSetExcelValue(searchValues, "contains", "colGlu", i, messwerte, patId, "Value");
                 searchValues = new string[] { "ACR", "MIKA" };
                 findMesswertSetExcelValue(searchValues, "equal", "colAcr_Mika", i, messwerte, patId, "Yes");
-         
+
+                //neu eingefügt OrgSchaden:
+                searchValues = new string[] { "Endorganschaden" };
+                findMesswertSetExcelValue(searchValues, "equal", "colOrgSchaden", i, messwerte, patId, "Yes");
+
                 searchValues = new string[] { "CREA" , "KREA" };
                 findMesswertAnalyseCodeSetExcelValue(searchValues, "equal", "COL5Kreatinin", i, messwerte, patId, "YesNo");
 
@@ -147,6 +151,9 @@ namespace AxenitaDiabetes_HKL.Class
 
                 searchValues = new string[] { "Medikationskontrolle: Indikation und Interaktion" };
                 findMesswertSetExcelValue(searchValues, "equal", "colInteraktionsCheck", i, messwerte, patId, "YesNo");
+
+                
+
                 // Blutdruck
                 messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "BDsyst" || d.analyseCode == "BDdiast" || d.analyseCode == "BDsyst." || d.analyseCode == "BDdiast.")) //"BD syst." und "BD diast." vorläufig testweise rausnehmen ud ..ersetzen
                     .OrderBy (o=>o.analyseTime).ThenByDescending(o=>o.analyseCode);

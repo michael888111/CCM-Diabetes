@@ -14,7 +14,7 @@ namespace AxenitaData_R18.Class
             {
                 var invDia1 = Data.DatabaseR18.GetHandle().invoice_data_diagnosis.
                     Where(d => d.source_instance_id == source_instance_id &&
-                        (d.code == "F1" || d.code == "t90" ));       //todo: hier evtl. weiter einschränken, weil möglicherweise zu viele Patienten ausgspuckt werden -- s. auch Oerlikon
+                        (d.code == "F1" || d.code == "t90" || d.code == "t89" ));       //todo: hier evtl. weiter einschränken, weil möglicherweise zu viele Patienten ausgspuckt werden -- s. auch Oerlikon --T89 wurde nun nachträglich eingefügt
                 DateTime startDate = new DateTime(currentYear - 1, 12, 31);
                 DateTime endDate = new DateTime(currentYear + 1, 1, 1);
                 var patient1 = Data.DatabaseR18.GetHandle().patient.

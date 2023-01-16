@@ -70,31 +70,78 @@ namespace AxenitaDiabetes_HKL.Class
                 {
                     var patId = patientenListe[i].patientId;
                     var patDetail = patCust.Where(d => d.patient_id == patId);
+                       
                     if (patDetail.Any())
                     {
-                        if (patDetail.First().value.Length > 2)
-                        {
-                            ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().value.Substring(0, 3));
-                        }
+                      //    if (patDetail.First().value.Length > 2)
+                      //   {
+                      //     ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().value.Substring(0, 3));
+                      //  }
+
+                       //ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().executing_mandator_short_name);
                     }
                 }
             }
             else if (dbType == "R18")
             {
-                var patCust = AxenitaData_R18.Class.ClassDiverseWerte.GetHausarzt(source_instance_id);
+                var patCust = AxenitaData_R18.Class.ClassDiverseWerte.GetHausarzt(source_instance_id)
+                    .OrderByDescending(p => p.MaxTreatementDate).ToList();
 
-                for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
+                // var patDetail = from patIns1 in patIns.Where(d => d.patient_id == patId)
+
+                //   var summary2 = from gg in patCust
+                // order gg by treatment_date 
+
+                //var d = summary2.ToList();
+
+                int i = 0;
+                 foreach(var patient in patientenListe)
                 {
-                    var patId = patientenListe[i].patientId;
-                    var patDetail = patCust.Where(d => d.patient_id == patId);
-                    if (patDetail.Any())
+                    //var count_entries = patCust.Count(p => p.PatientDoctor.Patient == patient.patientId);
+                    //if(count_entries > 1)
+                    //{
+                    //    Console.WriteLine();
+                    //}
+
+                    var shortcode = patCust.FirstOrDefault(p => p.PatientDoctor.Patient == patient.patientId);
+
+                    if (shortcode != null)
                     {
-                        if (patDetail.First().value.Length > 2)
-                        {
-                            ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().value.Substring(0, 3));
-                        }
+                        ClassExcel.setValue("1. Datenerfassung", i, "colArzt", shortcode.PatientDoctor.DoctorShortname);
                     }
+                    else
+                    {
+                        ClassExcel.setValue("1. Datenerfassung", i, "colArzt",string.Empty);
+                    }
+                    i++;
                 }
+
+                //for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
+                //{
+                //    var patId = patientenListe[i].patientId;
+                //    // var patDetail = from patCust.Where(d => d.patient_id == patId); //--.OrderByDescending(o => o.treatment_date);
+                //    var patDetail = from patCust1 in patCust.Where(d => d.patient_id == patId)
+                //                select new
+                //              {
+                //                    patCust1.patient_id,
+                //                 patCust1.executing_mandator_short_name
+                //              };
+
+                //    if (patDetail.Any())
+                //        // if (patDetail != null)
+                //       // if (patDetail.First().executing_mandator_short_name.Length = 2)
+                //        {
+                //        //if (patDetail.First().value.Length > 2)
+                //         // if  (patDetail.First().value.Length > 2)
+                //      //  {
+                //        //      ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().value.Substring(0, 3));
+                //         // }
+                //       // if (patDetail.First().executing_mandator_short_name.Length > 2)
+                //       // {
+                //            ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().executing_mandator_short_name);
+                //        //}
+                //    }
+                //}
             }
             else
             {
@@ -110,6 +157,8 @@ namespace AxenitaDiabetes_HKL.Class
                         {
                             ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().value.Substring(0, 3));
                         }
+
+                        //ClassExcel.setValue("1. Datenerfassung", i, "colArzt", patDetail.First().executing_mandator_short_name);
                     }
                 }
             }
@@ -154,7 +203,8 @@ namespace AxenitaDiabetes_HKL.Class
                                         org1.company_name,
                                         patIns1.valid_from
                                     };
-                    if (patDetail.OrderByDescending(o => o.valid_from).Any())
+                    // if (patDetail.OrderByDescending(o => o.valid_from).Any())
+                    if (patDetail.Any())
                     {
                         ClassExcel.setValue("1. Datenerfassung", i, "colKrankenkasse", patDetail.First().company_name);
                     }
@@ -176,8 +226,8 @@ namespace AxenitaDiabetes_HKL.Class
                                         org1.company_name,
                                         patIns1.valid_from
                                     };
-                    if (patDetail.OrderByDescending(o => o.valid_from).Any())
-                    {
+                   if (patDetail.OrderByDescending(o => o.valid_from).Any())
+                  {
                         ClassExcel.setValue("1. Datenerfassung", i, "colKrankenkasse", patDetail.First().company_name);
                     }
                 }

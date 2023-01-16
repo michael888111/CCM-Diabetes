@@ -9,6 +9,16 @@ namespace AxenitaData2.Class
                 public Guid patient_id { get; set; }
                 public int patient_nr { get; set; }
             }
+        public class medical_benefit
+        {
+
+            public Guid patient_id { get; set; }
+            public string executing_mandator_short_name { get; set; }
+        //    public DateTime treatment_date { get; set; }
+
+           // public int patient_nr { get; set; }
+        }
+
             public class Medis
             {
                 public DateTime fromDate { get; set; }
