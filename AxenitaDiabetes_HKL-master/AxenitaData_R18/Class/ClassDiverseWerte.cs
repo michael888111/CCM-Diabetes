@@ -11,7 +11,7 @@ namespace AxenitaData_R18.Class
         public static List<ClassData.Medis> GetMedis(int currentYear, Guid source_instance_id)
         {
             var therapyHist1 = from th1 in Data.DatabaseR18.GetHandle().therapy_history_entry.Where(d => d.source_instance_id == source_instance_id &&
-                                                            d.product_atc != null && d.product_atc != "A10BJ06" && d.product_atc != "A10BK01") //OZEMPIC und FORXIGA werden gem. ADR ad Diagnose rausgenommen
+                                                            d.product_atc != null) //&& d.product_atc != "A10BJ06" --> OZEMPIC und && d.product_atc != "A10BK01" = FORXIGA wieder reingenommen
                                select new ClassData.Medis
                                {
                                    fromDate = (DateTime)th1.intake_from,
@@ -19,9 +19,25 @@ namespace AxenitaData_R18.Class
                                    patient_id = th1.patient_id
                                };
 
-            var therapyHist2 = therapyHist1.Where(d => d.fromDate.Year == currentYear);
+            var therapyHist2 = therapyHist1.Where(d => d.fromDate.Year == currentYear || d.fromDate.Year == currentYear - 1);
+            // var therapyHist2 = therapyHist1.Where(d => d.fromDate.Year == currentYear );  //|| d.analyzation_time.Year == currentYear - 1))
             return therapyHist2.ToList();
         }
+
+        //public static List<ClassData.Medis> GetMedis(int currentYear, Guid source_instance_id)
+        //{
+        //    var therapyHist1 = from th1 in Data.DatabaseR18.GetHandle().therapy_history_entry.Where(d => d.source_instance_id == source_instance_id &&
+        //                                                    d.product_atc != null && d.product_atc != "A10BJ06" && d.product_atc != "A10BK01") //OZEMPIC und FORXIGA werden gem. ADR ad Diagnose rausgenommen
+        //                       select new ClassData.Medis
+        //                       {
+        //                           fromDate = (DateTime)th1.intake_from,
+        //                           product_atc = th1.product_atc,
+        //                           patient_id = th1.patient_id
+        //                       };
+
+        //    var therapyHist2 = therapyHist1.Where(d => d.fromDate.Year == currentYear);
+        //    return therapyHist2.ToList();
+        //}
 
         //public static IQueryable<Data.patient_custom_information> GetHausarzt(Guid source_instance_id)
         public static IQueryable<PatientDoctorMapping> GetHausarzt(Guid source_instance_id)
