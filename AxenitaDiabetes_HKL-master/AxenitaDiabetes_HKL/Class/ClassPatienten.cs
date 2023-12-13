@@ -46,6 +46,7 @@ namespace AxenitaDiabetes_HKL.Class
                     ClassExcel.setValue2("1. Datenerfassung", i, "colPassiv", patienten2[i].passive.ToString());
                 }
                 ClassExcel.setValue2("1. Datenerfassung", i, "colDiagnose", patienten2[i].diagnoseCode);
+                ClassExcel.setValue2("1. Datenerfassung", i, "colDiagnoseICPC2", patienten2[i].ICPC2Diagnosis);
                 // ClassExcel.setValueDate2("1. Datenerfassung", i, "colVerstorben", patienten2[i].deceased_date);
                 if (patienten2[i].gender == "FEMALE") { ClassExcel.setValue2("1. Datenerfassung", i, "colGeschlecht", "weiblich"); }
                 else { ClassExcel.setValue2("1. Datenerfassung", i, "colGeschlecht", "männlich"); }

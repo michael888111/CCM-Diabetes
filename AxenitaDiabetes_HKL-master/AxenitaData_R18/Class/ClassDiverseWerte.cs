@@ -82,6 +82,16 @@ namespace AxenitaData_R18.Class
             //return patCustNeu;
 
         }
+
+        public static List<Data.mandator> GetAllDoctors(Guid source_instance_id)
+        {
+            var doctors = (from pc in Data.DatabaseR18.GetHandle().mandator
+                           where pc.source_instance_id == source_instance_id
+                           select pc)
+                           .ToList();
+            return doctors;
+        }
+
         public static IQueryable<Data.invoice> GetLetzteBehandlung(Guid source_instance_id)
         {
             var invoice = Data.DatabaseR18.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id);

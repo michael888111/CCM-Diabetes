@@ -183,10 +183,10 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="treatment_from_datetime" Type="datetime" />
           <Property Name="treatment_to_datetime" Type="datetime" />
           <Property Name="refund_kind" Type="varchar" MaxLength="255" />
-          <Property Name="total_raw" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="total_raw" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_amount_due" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_amount_paid" Type="numeric" Precision="18" Scale="2" />
-          <Property Name="current_amount_overpaid" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="current_amount_overpaid" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_dunning_fees" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_dunning_status" Type="varchar" MaxLength="255" />
           <Property Name="current_invoice_status" Type="varchar" MaxLength="255" />
@@ -310,9 +310,9 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="payment_details_additional_invoice_text" Type="varchar" MaxLength="512" />
           <Property Name="payment_details_payment_term_text" Type="varchar" MaxLength="255" />
           <Property Name="payment_details_payment_term_in_days" Type="int" />
-          <Property Name="invoice_balance_total" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_uncovered_benefit" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_covered_benefit" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="invoice_balance_total" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_uncovered_benefit" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_covered_benefit" Type="numeric" Precision="18" Scale="2" />
           <Property Name="medical_case_no" Type="int" />
           <Property Name="medical_case_law" Type="varchar" MaxLength="255" />
           <Property Name="medical_case_external_reference_number" Type="varchar" MaxLength="255" />
@@ -322,12 +322,12 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="invoice_notes" Type="varchar" MaxLength="1024" />
           <Property Name="event_date" Type="date" />
           <Property Name="source_instance_id" Type="uniqueidentifier" Nullable="false" />
-          <Property Name="amount_vat_free_factor" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="amount_vat_reduced_factor" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="amount_vat_common_factor" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="amount_vat_free" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="amount_vat_reduced" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="amount_vat_common" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="amount_vat_free_factor" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="amount_vat_reduced_factor" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="amount_vat_common_factor" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="amount_vat_free" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="amount_vat_reduced" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="amount_vat_common" Type="numeric" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="invoice_accounting_entry">
           <Key>
@@ -360,7 +360,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="treatment_from_datetime" Type="datetime" />
           <Property Name="treatment_to_datetime" Type="datetime" />
           <Property Name="refund_kind" Type="varchar" MaxLength="255" />
-          <Property Name="total_raw" Type="numeric" Precision="18" Scale="0" />
+          <Property Name="total_raw" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_amount_due" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_amount_paid" Type="numeric" Precision="18" Scale="2" />
           <Property Name="current_amount_overpaid" Type="numeric" Precision="18" Scale="2" />
@@ -627,7 +627,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="code_on_invoice" Type="varchar" MaxLength="255" />
           <Property Name="sort_order" Type="int" />
           <Property Name="quantity" Type="numeric" Precision="16" Scale="2" />
-          <Property Name="comment" Type="varchar" MaxLength="255" />
+          <Property Name="comment" Type="text" />
           <Property Name="body_half" Type="varchar" MaxLength="255" />
           <Property Name="uncovered_benefit" Type="bit" />
           <Property Name="tariff_code" Type="varchar" MaxLength="255" />
@@ -747,7 +747,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.medication_history_en
           <Property Name="therapy_instrument_type" Type="varchar" MaxLength="255" Nullable="false" />
           <Property Name="intake_from" Type="date" />
           <Property Name="intake_until" Type="date" />
-          <Property Name="dose_pattern" Type="varchar" MaxLength="1024" />
+          <Property Name="dose_pattern" Type="text" />
           <Property Name="intake_note" Type="text" />
           <Property Name="quantity" Type="numeric" Precision="18" Scale="0" />
           <Property Name="medical_session_type" Type="varchar" MaxLength="255" />
@@ -857,6 +857,36 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.patient_custom_inform
           <Property Name="content_text" Type="text" />
           <Property Name="source_instance_id" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <EntityType Name="patient_diagnosis_entry">
+          <Key>
+            <PropertyRef Name="patient_diagnosis_id" />
+            <PropertyRef Name="source_instance_id" />
+          </Key>
+          <Property Name="patient_diagnosis_entry_id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="patient_diagnosis_id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="catalog_nature" Type="varchar" MaxLength="32" Nullable="false" />
+          <Property Name="code" Type="varchar" MaxLength="255" />
+          <Property Name="diagnosis_entry_id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="diagnosis_catalog_id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="catalog_name_de" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="catalog_name_fr" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="catalog_name_it" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="valid_from" Type="date" Nullable="false" />
+          <Property Name="valid_to" Type="date" Nullable="false" />
+          <Property Name="name_de" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="name_fr" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="name_it" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="name_de_original" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="name_fr_original" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="name_it_original" Type="varchar" MaxLength="1024" Nullable="false" />
+          <Property Name="name_de_override" Type="varchar" MaxLength="1024" />
+          <Property Name="name_fr_override" Type="varchar" MaxLength="1024" />
+          <Property Name="name_it_override" Type="varchar" MaxLength="1024" />
+          <Property Name="description_de" Type="varchar(max)" />
+          <Property Name="description_fr" Type="varchar(max)" />
+          <Property Name="description_it" Type="varchar(max)" />
+          <Property Name="source_instance_id" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
         <!--Während der Generierung sind Fehler aufgetreten:
 Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.patient_insurance_reference' ist kein Primärschlüssel definiert. Der Schlüssel wurde abgeleitet, und die Definition wurde als schreibgeschützte Tabelle/Sicht erstellt.-->
         <EntityType Name="patient_insurance_reference">
@@ -960,7 +990,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.therapy_history_entry
           <Property Name="therapy_instrument_type" Type="varchar" MaxLength="255" Nullable="false" />
           <Property Name="intake_from" Type="date" />
           <Property Name="intake_until" Type="date" />
-          <Property Name="dose_pattern" Type="varchar" MaxLength="1024" />
+          <Property Name="dose_pattern" Type="text" />
           <Property Name="intake_note" Type="text" />
           <Property Name="medical_session_type" Type="varchar" MaxLength="255" />
           <Property Name="treatment_id" Type="uniqueidentifier" />
@@ -1198,6 +1228,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <EntitySet Name="organization" EntityType="Self.organization" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="patient" EntityType="Self.patient" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="patient_diagnosis" EntityType="Self.patient_diagnosis" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="patient_diagnosis_entry" EntityType="Self.patient_diagnosis_entry" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="person" EntityType="Self.person" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="referral" EntityType="Self.referral" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
@@ -1512,10 +1543,10 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="treatment_from_datetime" Type="DateTime" Precision="3" />
           <Property Name="treatment_to_datetime" Type="DateTime" Precision="3" />
           <Property Name="refund_kind" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="total_raw" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="total_raw" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_amount_due" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_amount_paid" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="current_amount_overpaid" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="current_amount_overpaid" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_dunning_fees" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_dunning_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="current_invoice_status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
@@ -1639,9 +1670,9 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="payment_details_additional_invoice_text" Type="String" MaxLength="512" FixedLength="false" Unicode="false" />
           <Property Name="payment_details_payment_term_text" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="payment_details_payment_term_in_days" Type="Int32" />
-          <Property Name="invoice_balance_total" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_uncovered_benefit" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="invoice_balance_amount_covered_benefit" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="invoice_balance_total" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_uncovered_benefit" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="invoice_balance_amount_covered_benefit" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="medical_case_no" Type="Int32" />
           <Property Name="medical_case_law" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="medical_case_external_reference_number" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
@@ -1651,12 +1682,12 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="invoice_notes" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
           <Property Name="event_date" Type="DateTime" Precision="0" />
           <Property Name="source_instance_id" Type="Guid" Nullable="false" />
-          <Property Name="amount_vat_free_factor" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="amount_vat_reduced_factor" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="amount_vat_common_factor" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="amount_vat_free" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="amount_vat_reduced" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="amount_vat_common" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="amount_vat_free_factor" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="amount_vat_reduced_factor" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="amount_vat_common_factor" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="amount_vat_free" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="amount_vat_reduced" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="amount_vat_common" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="invoice_accounting_entry">
           <Key>
@@ -1689,7 +1720,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="treatment_from_datetime" Type="DateTime" Precision="3" />
           <Property Name="treatment_to_datetime" Type="DateTime" Precision="3" />
           <Property Name="refund_kind" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="total_raw" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="total_raw" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_amount_due" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_amount_paid" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="current_amount_overpaid" Type="Decimal" Precision="18" Scale="2" />
@@ -1956,7 +1987,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="code_on_invoice" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="sort_order" Type="Int32" />
           <Property Name="quantity" Type="Decimal" Precision="16" Scale="2" />
-          <Property Name="comment" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="body_half" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="uncovered_benefit" Type="Boolean" />
           <Property Name="tariff_code" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
@@ -2369,7 +2400,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="therapy_instrument_type" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="intake_from" Type="DateTime" Precision="0" />
           <Property Name="intake_until" Type="DateTime" Precision="0" />
-          <Property Name="dose_pattern" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="dose_pattern" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="intake_note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="quantity" Type="Decimal" Precision="18" Scale="0" />
           <Property Name="medical_session_type" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
@@ -2449,7 +2480,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="therapy_instrument_type" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="intake_from" Type="DateTime" Precision="0" />
           <Property Name="intake_until" Type="DateTime" Precision="0" />
-          <Property Name="dose_pattern" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="dose_pattern" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="intake_note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="medical_session_type" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="treatment_id" Type="Guid" />
@@ -2543,7 +2574,38 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <EntitySet Name="patient_insurance_reference" EntityType="Self.patient_insurance_reference" />
           <EntitySet Name="therapy_history_entry" EntityType="Self.therapy_history_entry" />
           <EntitySet Name="vaccination_history_entry" EntityType="Self.vaccination_history_entry" />
+          <EntitySet Name="patient_diagnosis_entry" EntityType="AxenitaReportProdR18Model.patient_diagnosis_entry" />
         </EntityContainer>
+        <EntityType Name="patient_diagnosis_entry">
+          <Key>
+            <PropertyRef Name="patient_diagnosis_id" />
+            <PropertyRef Name="source_instance_id" />
+          </Key>
+          <Property Name="patient_diagnosis_entry_id" Type="Guid" Nullable="false" />
+          <Property Name="patient_diagnosis_id" Type="Guid" Nullable="false" />
+          <Property Name="catalog_nature" Type="String" Nullable="false" MaxLength="32" FixedLength="false" Unicode="false" />
+          <Property Name="code" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="diagnosis_entry_id" Type="Guid" Nullable="false" />
+          <Property Name="diagnosis_catalog_id" Type="Guid" Nullable="false" />
+          <Property Name="catalog_name_de" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="catalog_name_fr" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="catalog_name_it" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="valid_from" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="valid_to" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="name_de" Type="String" Nullable="false" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_fr" Type="String" Nullable="false" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_it" Type="String" Nullable="false" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_de_original" Type="String" Nullable="false" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_fr_original" Type="String" Nullable="false" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_it_original" Type="String" Nullable="false" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_de_override" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_fr_override" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="name_it_override" Type="String" MaxLength="1024" FixedLength="false" Unicode="false" />
+          <Property Name="description_de" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="description_fr" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="description_it" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="source_instance_id" Type="Guid" Nullable="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3682,6 +3744,36 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
                 <ScalarProperty Name="internal_note" ColumnName="internal_note" />
                 <ScalarProperty Name="treatment_source" ColumnName="treatment_source" />
                 <ScalarProperty Name="source_instance_id" ColumnName="source_instance_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="patient_diagnosis_entry">
+            <EntityTypeMapping TypeName="AxenitaReportProdR18Model.patient_diagnosis_entry">
+              <MappingFragment StoreEntitySet="patient_diagnosis_entry">
+                <ScalarProperty Name="source_instance_id" ColumnName="source_instance_id" />
+                <ScalarProperty Name="description_it" ColumnName="description_it" />
+                <ScalarProperty Name="description_fr" ColumnName="description_fr" />
+                <ScalarProperty Name="description_de" ColumnName="description_de" />
+                <ScalarProperty Name="name_it_override" ColumnName="name_it_override" />
+                <ScalarProperty Name="name_fr_override" ColumnName="name_fr_override" />
+                <ScalarProperty Name="name_de_override" ColumnName="name_de_override" />
+                <ScalarProperty Name="name_it_original" ColumnName="name_it_original" />
+                <ScalarProperty Name="name_fr_original" ColumnName="name_fr_original" />
+                <ScalarProperty Name="name_de_original" ColumnName="name_de_original" />
+                <ScalarProperty Name="name_it" ColumnName="name_it" />
+                <ScalarProperty Name="name_fr" ColumnName="name_fr" />
+                <ScalarProperty Name="name_de" ColumnName="name_de" />
+                <ScalarProperty Name="valid_to" ColumnName="valid_to" />
+                <ScalarProperty Name="valid_from" ColumnName="valid_from" />
+                <ScalarProperty Name="catalog_name_it" ColumnName="catalog_name_it" />
+                <ScalarProperty Name="catalog_name_fr" ColumnName="catalog_name_fr" />
+                <ScalarProperty Name="catalog_name_de" ColumnName="catalog_name_de" />
+                <ScalarProperty Name="diagnosis_catalog_id" ColumnName="diagnosis_catalog_id" />
+                <ScalarProperty Name="diagnosis_entry_id" ColumnName="diagnosis_entry_id" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="catalog_nature" ColumnName="catalog_nature" />
+                <ScalarProperty Name="patient_diagnosis_id" ColumnName="patient_diagnosis_id" />
+                <ScalarProperty Name="patient_diagnosis_entry_id" ColumnName="patient_diagnosis_entry_id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

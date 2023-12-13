@@ -35,10 +35,22 @@ namespace AxenitaDiabetes_HKL.Class
 
                 var searchValues = new string[] { "C09AA0" };
                 findMediSetExcelValue(searchValues, "start", "colACE_Hemmer", i, therapyHist2, patId);
-                
-                searchValues = new string[] { "A10B" };
-                findMediSetExcelValue(searchValues, "start", "colOADnichtInsuline", i, therapyHist2, patId);
-                
+
+                //searchValues = new string[] { "A10B" };   //in Absprache mit Reto ausgeblendet und ersetzt
+                //findMediSetExcelValue(searchValues, "start", "colOADnichtInsuline", i, therapyHist2, patId);   //in Absprache mit Reto ausgeblendet und ersetzt
+
+                searchValues = new string[] { "A10BA", "A10BB","A10BC", "A10BD", "A10BF", "A10BG", "A10BH", "A10BX" };   //in Absprache mit Reto neu eingesetzt
+                findMediSetExcelValue(searchValues, "start", "colOADnichtInsuline", i, therapyHist2, patId);   //in Absprache mit Reto neu eingesetzt
+
+                //neu einfügen GLP-1 ANALOG:
+                searchValues = new string[] { "A10BJ" };   //in Absprache mit Reto neu eingesetzt
+                findMediSetExcelValue(searchValues, "start", "colGLP1", i, therapyHist2, patId);   //in Absprache mit Reto neu eingesetzt
+
+                //neu einfügen GLP-2 ANALOG:
+                searchValues = new string[] { "A10BK" };   //in Absprache mit Reto neu eingesetzt
+                findMediSetExcelValue(searchValues, "start", "colGLP2", i, therapyHist2, patId);   //in Absprache mit Reto neu eingesetzt
+
+
                 searchValues = new string[] { "B01AF0", "B01AE07", "B01AA0" };
                 findMediSetExcelValue(searchValues, "start", "colOAK_NOAK", i, therapyHist2, patId);
                 

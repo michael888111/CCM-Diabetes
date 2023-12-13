@@ -50,7 +50,10 @@ namespace AxenitaData2.Class
                 public int patientNr { get; set; }
                 public string diagnoseCode { get; set; }
                 public string gender { get; set; }
-            }
+                public string Catalog { get; set; }
+            public string ICPC2Diagnosis { get; set; }
+            public Guid? DoctorInCharge { get; set; }
+        }
         }
 
     }

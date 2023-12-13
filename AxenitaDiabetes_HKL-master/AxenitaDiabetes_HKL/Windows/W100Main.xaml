@@ -34,8 +34,8 @@
                 <TextBox Name="Jahr" Height="23" TextWrapping="Wrap" Width="120"  />
             </StackPanel>
                 
-            <Button Content="HKL Excel Mappen erstellen" Click="ButtonHKL_Click" Height="40"></Button>
-            <Label ></Label>
+            <!--<Button Content="HKL Excel Mappen erstellen" Click="ButtonHKL_Click" Height="40"></Button>
+            <Label ></Label>-->
             <Button Content="Diabetes Excel Mappen erstellen" Click="ButtonDiabetes_Click" Height="40"></Button>
             <Label ></Label>
             <Label Content="msg" Height="auto" FontSize="14" FontWeight="Bold" HorizontalAlignment="Left" Margin="4,0" Name="labelStatus"></Label>

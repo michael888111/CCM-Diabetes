@@ -87,6 +87,8 @@ namespace AxenitaDiabetes_HKL.Class
                 var patCust = AxenitaData_R18.Class.ClassDiverseWerte.GetHausarzt(source_instance_id)
                     .OrderByDescending(p => p.MaxTreatementDate).ToList();
 
+                var all_doctors = AxenitaData_R18.Class.ClassDiverseWerte.GetAllDoctors(source_instance_id);
+
                 // var patDetail = from patIns1 in patIns.Where(d => d.patient_id == patId)
 
                 //   var summary2 = from gg in patCust
@@ -102,8 +104,10 @@ namespace AxenitaDiabetes_HKL.Class
                     //{
                     //    Console.WriteLine();
                     //}
-
+                    //colArztFall
                     var shortcode = patCust.FirstOrDefault(p => p.PatientDoctor.Patient == patient.patientId);
+                    var doctorInCharge_shortcode = all_doctors.FirstOrDefault(d => d.id == patient.DoctorInCharge)
+                        ?.short_name ?? string.Empty;
 
                     if (shortcode != null)
                     {
@@ -113,6 +117,8 @@ namespace AxenitaDiabetes_HKL.Class
                     {
                         ClassExcel.setValue("1. Datenerfassung", i, "colArzt",string.Empty);
                     }
+
+                    ClassExcel.setValue("1. Datenerfassung", i, "colArztFall", doctorInCharge_shortcode);
                     i++;
                 }
 
@@ -190,8 +196,8 @@ namespace AxenitaDiabetes_HKL.Class
             }
             else if (dbType == "R18")
             {
-                var patIns = AxenitaData_R18.Class.ClassDiverseWerte.GetInsurance(source_instance_id);
-                var org = AxenitaData_R18.Class.ClassDiverseWerte.GetOrganization(source_instance_id);
+                var patIns = AxenitaData_R18.Class.ClassDiverseWerte.GetInsurance(source_instance_id).ToList();
+                var org = AxenitaData_R18.Class.ClassDiverseWerte.GetOrganization(source_instance_id).ToList();
 
                 for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
                 {

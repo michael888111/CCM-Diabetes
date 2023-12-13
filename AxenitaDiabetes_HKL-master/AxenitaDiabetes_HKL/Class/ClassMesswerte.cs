@@ -158,23 +158,24 @@ namespace AxenitaDiabetes_HKL.Class
                 messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "BDsyst" || d.analyseCode == "BDdiast" || d.analyseCode == "BDsyst." || d.analyseCode == "BDdiast.")) //"BD syst." und "BD diast." vorläufig testweise rausnehmen ud ..ersetzen
                     .OrderBy (o=>o.analyseTime).ThenByDescending(o=>o.analyseCode);
                 var messwertPatient2 = messwertPatient.ToList();
-                if (messwertPatient2.Count() > 1)
+                if (messwertPatient2.Count() > 1)   //1
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS1", messwertPatient2[0].value);
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD1", messwertPatient2[1].value);
                 }
-                if (messwertPatient2.Count() > 3)
+                if (messwertPatient2.Count() > 3)  //3
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS2", messwertPatient2[2].value);
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD2", messwertPatient2[3].value);
                 }
-                if (messwertPatient2.Count() > 5)
+                if (messwertPatient2.Count() > 5)  //5
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS3", messwertPatient2[4].value);
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD3", messwertPatient2[5].value);
                 }
-                if (messwertPatient2.Count() > 6)  // take last one
-                {
+                if (messwertPatient2.Count() > 6)  // 6    // take last one   //testweise ausgelbendet
+              //   if (messwertPatient2.Count() > 7)  // take last one
+                    {
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS4", messwertPatient2[messwertPatient2.Count - 2].value);
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD4", messwertPatient2[messwertPatient2.Count - 1].value);
                 }

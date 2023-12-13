@@ -12,30 +12,56 @@ namespace AxenitaData_R18.Class
         public static List<ClassData.CurrentPatient> GetDiabetesPatienten(string standort, string databaseType, Guid source_instance_id, int currentYear)
         {
             {
-                var invDia1 = Data.DatabaseR18.GetHandle().invoice_data_diagnosis.
-                    Where(d => d.source_instance_id == source_instance_id &&
-                        (d.code == "F1" || d.code == "t90" || d.code == "t89" ));       //todo: hier evtl. weiter einschränken, weil möglicherweise zu viele Patienten ausgspuckt werden -- s. auch Oerlikon --T89 wurde nun nachträglich eingefügt
+                var patientsWithDiabetesDiagnosis = GetDiabetesICPC2(standort, databaseType, source_instance_id, currentYear);
+
+                    //in Absprache mit Reto so einfügen
                 DateTime startDate = new DateTime(currentYear - 1, 12, 31);
                 DateTime endDate = new DateTime(currentYear + 1, 1, 1);
-                var patient1 = Data.DatabaseR18.GetHandle().patient.
-                    Where(d => d.source_instance_id == source_instance_id);
-                var person1 = Data.DatabaseR18.GetHandle().person.
+                var all_diabetes_patient_guids = patientsWithDiabetesDiagnosis.Select(p => p.PatientId);
+                var diabetes_patients = Data.DatabaseR18.GetHandle().patient.
+                    Where(d =>
+                    d.source_instance_id == source_instance_id && all_diabetes_patient_guids.Contains(d.contact_id)
+                    );
+                var contacts = Data.DatabaseR18.GetHandle().person.
                     Where(d => d.source_instance_id == source_instance_id);
 
-                var therapyHist2 = AxenitaData_R18.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
-                var therapyHist3 = therapyHist2.Where(d => d.product_atc.StartsWith("A10A") || d.product_atc.StartsWith("A10B"));
+                var all_medis_taken = AxenitaData_R18.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
+                // var therapyHist3 = therapyHist2.Where(d => d.product_atc.StartsWith("A10A") || d.product_atc.StartsWith("A10B"));
+
+                var patients_with_icpc2_diagnosis =
+                    from dp in diabetes_patients.ToList()
+                    join contact in contacts.ToList() on dp.contact_id equals contact.contact_id
+                    join dia in patientsWithDiabetesDiagnosis on dp.contact_id equals dia.PatientId
+                    select new ClassData.CurrentPatient
+                    {
+                        databaseType = databaseType,
+                        patientId = dp.contact_id,
+                        patientNr = (int)dp.patient_no,
+                        deceased = dp.deceased_date,
+                        currentYear = currentYear,
+                        standort = standort,
+                        ICPC2Diagnosis = dia.Code,
+                        birthdate = contact.birthdate,
+                        gender = contact.gender,
+                        Lastname = contact.lastname,
+                        Firstname = contact.firstname,
+                        Catalog = "ICPC2",
+                        DoctorInCharge = dp.main_mandator_id
+                    };
+
+                //var zwischenresult = patients_with_icpc2_diagnosis.ToList();
 
                 // Medis
-                var th1 = from th in therapyHist3
-                           join patient2 in patient1 on th.patient_id equals patient2.contact_id
-                           join person2 in person1 on th.patient_id equals person2.contact_id
+                /*var th1 = from th in all_medis_taken //von therapyHist3 auf therapyHist2 umgewandelt, da wir die A10A und A10B nicht mehr abbilden sollen
+                          join patient in diabetes_patients on th.patient_id equals patient.contact_id
+                           join person2 in contacts on th.patient_id equals person2.contact_id
                            select new ClassData.CurrentPatient
                            {
                                databaseType = databaseType,
                                patientId = (Guid)th.patient_id,
-                               patientNr = (int)patient2.patient_no,
+                               patientNr = (int)patient.patient_no,
                                birthdate = person2.birthdate,
-                               deceased = patient2.deceased_date,
+                               deceased = patient.deceased_date,
                                currentYear = currentYear,
                                standort = standort,
                                gender = person2.gender,
@@ -43,17 +69,22 @@ namespace AxenitaData_R18.Class
                                Lastname = person2.lastname,
                                Firstname = person2.firstname 
                                //passive = person2.passive ... wo ist das jetzt??
-                           };
+                           };*/
 
                 //var test0 = therapyHist3.ToList();
                 //var xx = test0.Where(d => d.patient_id == null).ToList();
                 //var test1 = th1.ToList();    // --> error
 
+                var invDia1 = Data.DatabaseR18.GetHandle().invoice_data_diagnosis.
+                    Where(d => d.source_instance_id == source_instance_id &&
+                //        (d.code == "F1" || d.code == "t90" || d.code == "t89" ));   //in Abprache mit Reto und Adrian raus - nur noch Tessiner Code F1
+                (d.code == "F1"));
+
                 // Diagnose
-                var inv1 = from inv in Data.DatabaseR18.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
+                var patients_with_tc_diagnosis = from inv in Data.DatabaseR18.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
                            join invDia in invDia1 on inv.invoice_id equals invDia.invoice_id
-                           join patient2 in patient1 on inv.patient_id equals patient2.contact_id
-                           join person2 in person1 on inv.patient_id equals person2.contact_id
+                           join patient2 in Data.DatabaseR18.GetHandle().patient on inv.patient_id equals patient2.contact_id
+                           join person2 in contacts on inv.patient_id equals person2.contact_id
                            select new ClassData.CurrentPatient
                            {
                                databaseType = databaseType,
@@ -66,12 +97,12 @@ namespace AxenitaData_R18.Class
                                gender = person2.gender,
                                diagnoseCode = invDia.code,
                                Lastname = inv.patient_lastname,
-                               Firstname = inv.patient_firstname
-                               //passive = person2.passive ... wo ist das jetzt??
+                               Firstname = inv.patient_firstname,
+                               Catalog = "tc",
+                               DoctorInCharge = patient2.main_mandator_id
                            };
-               // var test2 = inv1.ToList();
 
-                var res1 = th1.Concat(inv1);
+                var res1 = patients_with_icpc2_diagnosis.Concat(patients_with_tc_diagnosis);
                 // make unique
                 List<ClassData.CurrentPatient> patienten2 = res1.ToList()
                     .GroupBy(p => p.patientNr)
@@ -80,17 +111,39 @@ namespace AxenitaData_R18.Class
 
                 //var hpo = patienten2.Where(d => d.Lastname.StartsWith("A") );
                 //patienten2 = hpo.ToList();
-                var inv1a = inv1.ToList();
-                var th1a = th1.ToList();
+                var tc = patients_with_tc_diagnosis.ToList();
+                var icpc = patients_with_icpc2_diagnosis.ToList();
+
                 for (int i = 0; i < patienten2.Count(); i++)   // merge diagnose codes
                 {
-                    patienten2[i].diagnoseCode = GetDiagnose(patienten2[i].patientNr, inv1a);
-                    patienten2[i].diagnoseCode = patienten2[i].diagnoseCode + GetDiagnose(patienten2[i].patientNr, th1a);
+                    patienten2[i].diagnoseCode = GetDiagnose(patienten2[i].patientNr, tc, "tc");
+                    patienten2[i].ICPC2Diagnosis = GetDiagnose(patienten2[i].patientNr, icpc, "icpc");
                 }
 
                 return patienten2;
             }
         }
+
+        //ab hier die neue ICPC2-Diagnose einfügen: 
+
+        public static List<PatientDiagnosis> GetDiabetesICPC2(string standort, string databaseType, Guid source_instance_id, int currentYear)
+        {
+            List<string> diabetes_codes = new List<string> { "T89", "T90" };
+            var diabetes_entries = Data.DatabaseR18.GetHandle().patient_diagnosis
+                .Where(p => p.source_instance_id == source_instance_id)
+                .Join(Data.DatabaseR18.GetHandle().patient_diagnosis_entry
+                    .Where(pd => pd.catalog_nature =="ICPC2" && pd.source_instance_id == source_instance_id
+                        && diabetes_codes.Contains(pd.code)),
+                p => p.patient_diagnosis_id, pd => pd.patient_diagnosis_id, (p, pd) => new PatientDiagnosis{ 
+                    PatientId = (Guid)p.patient_id,
+                    Code = pd.code,
+                    Catalogue = pd.catalog_nature
+                }).ToList();
+
+            return diabetes_entries;
+        }
+
+        //HKL Beginn
         public static List<ClassData.CurrentPatient> GetHKLPatienten(string standort, string databaseType, Guid source_instance_id, int currentYear)
         {
             {
@@ -132,7 +185,7 @@ namespace AxenitaData_R18.Class
                 var inv1a = inv1.ToList();
                 for (int i = 0; i < patienten2.Count(); i++)   // merge diagnose codes
                 {
-                    patienten2[i].diagnoseCode = GetDiagnose(patienten2[i].patientNr, inv1a);
+                    patienten2[i].diagnoseCode = GetDiagnose(patienten2[i].patientNr, inv1a, "");
                 }
 
                 return patienten2;
@@ -141,18 +194,38 @@ namespace AxenitaData_R18.Class
 
 
         }
-        private static string GetDiagnose(int patientNr, List<ClassData.CurrentPatient> allePatienten)
+        private static string GetDiagnose(int patientNr, List<ClassData.CurrentPatient> allePatienten, string type)
         {
             string collectDiagnose = "";
-            var pat1 = allePatienten.Where(d => d.patientNr == patientNr).OrderBy(o => o.diagnoseCode).ToList();
+            var pat1 = allePatienten.Where(d => d.patientNr == patientNr)
+                .OrderBy(o => o.diagnoseCode).ToList();
             for (int i = 0; i < pat1.Count(); i++)
             {
-                if (!collectDiagnose.EndsWith(pat1[i].diagnoseCode))
+                if (type == "tc")
                 {
-                    collectDiagnose = collectDiagnose + " " + pat1[i].diagnoseCode;
+                    if (!collectDiagnose.Contains(pat1[i].diagnoseCode))
+                    {
+                        collectDiagnose = collectDiagnose + " " + pat1[i].diagnoseCode;
+                    }
+                }
+                else
+                {
+                    if (!collectDiagnose.Contains(pat1[i].ICPC2Diagnosis))
+                    {
+                        collectDiagnose = collectDiagnose + " " + pat1[i].ICPC2Diagnosis;
+                    }
                 }
             }
             return collectDiagnose;
         }
+    }
+
+    public class PatientDiagnosis
+    {
+        public Guid PatientId { get; set; }
+
+        public string Code { get; set; }
+
+        public string Catalogue { get; set; }
     }
 }

@@ -152,6 +152,9 @@
     <Compile Include="Data\patient_diagnosis.cs">
       <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
     </Compile>
+    <Compile Include="Data\patient_diagnosis_entry.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
     <Compile Include="Data\patient_insurance_reference.cs">
       <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
     </Compile>
