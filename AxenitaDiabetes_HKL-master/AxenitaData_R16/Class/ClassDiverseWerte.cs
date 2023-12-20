@@ -23,7 +23,8 @@ namespace AxenitaData_R16.Class
         }
         public static IQueryable<Data.patient_custom_information> GetHausarzt(Guid source_instance_id)
         {
-             var patCust = Data.DatabaseR16.GetHandle().patient_custom_information.Where(d => d.source_instance_id == source_instance_id && d.label == "Hausarzt int");
+             var patCust = Data.DatabaseR16.GetHandle().patient_custom_information
+                .Where(d => d.source_instance_id == source_instance_id && d.label == "Hausarzt int");
          //   var patCust = Data.DatabaseR16.GetHandle().accounted_medical_benefit.Where(d => d.source_instance_id == source_instance_id);
             //return patCust;
             return patCust;

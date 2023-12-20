@@ -83,7 +83,7 @@ namespace AxenitaData_R18.Class
                 // Diagnose
                 var patients_with_tc_diagnosis = from inv in Data.DatabaseR18.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
                            join invDia in invDia1 on inv.invoice_id equals invDia.invoice_id
-                           join patient2 in Data.DatabaseR18.GetHandle().patient on inv.patient_id equals patient2.contact_id
+                           join patient2 in Data.DatabaseR18.GetHandle().patient.Where(p => p.source_instance_id == source_instance_id) on inv.patient_id equals patient2.contact_id
                            join person2 in contacts on inv.patient_id equals person2.contact_id
                            select new ClassData.CurrentPatient
                            {

@@ -13,7 +13,8 @@ namespace AxenitaData_R18.Class
         {
             var messwerte = from tr1 in Data.DatabaseR18.GetHandle().treatment_indication.Where(d => d.source_instance_id == source_instance_id &&
                 (d.analyzation_time.Year == currentYear || d.analyzation_time.Year == currentYear - 1))
-                            join trD in Data.DatabaseR18.GetHandle().treatment_indication_item on tr1.indication_id equals trD.indication_id
+                            join trD in Data.DatabaseR18.GetHandle().treatment_indication_item
+                                .Where(t => t.source_instance_id == source_instance_id) on tr1.indication_id equals trD.indication_id
                             select new ClassData.Messwerte
                             {
                                 analyseCode = trD.catalog_item_analysis_code,
@@ -29,7 +30,8 @@ namespace AxenitaData_R18.Class
         {
             var messwerte = from tr1 in Data.DatabaseR18.GetHandle().treatment_indication.Where(d => d.source_instance_id == source_instance_id &&
                             (d.analyzation_time.Year == currentYear))
-                            join trItem in Data.DatabaseR18.GetHandle().treatment_indication_item on tr1.indication_id equals trItem.indication_id
+                            join trItem in Data.DatabaseR18.GetHandle().treatment_indication_item
+                                .Where(t => t.source_instance_id == source_instance_id) on tr1.indication_id equals trItem.indication_id
                             select new ClassData.Messwerte
                             {
                                 analyseCode = trItem.catalog_item_analysis_code,
