@@ -20,7 +20,7 @@ namespace AxenitaData_R18.Class
                                 analyseCode = trD.catalog_item_analysis_code,
                                 patientId = tr1.patient_id,
                                 value = trD.value_as_text,
-                                catalogName = trD.catalog_item_name,
+                                catalogName = trD.catalog_item_name,  //falls wir labaratory_item hier einfügen muss darauf geändert werden
                                 analyseTime = tr1.analyzation_time,
                                 unitName = trD.catalog_item_unit_name
                             };
@@ -37,7 +37,7 @@ namespace AxenitaData_R18.Class
                                 analyseCode = trItem.catalog_item_analysis_code,
                                 patientId = tr1.patient_id,
                                 value = trItem.value_as_text,
-                                catalogName = trItem.catalog_item_name,
+                                catalogName = trItem.catalog_item_name,   //falls wir labaratory_item hier einfügen muss darauf geändert werden
                                 analyseTime = tr1.analyzation_time,
                                 unitName = trItem.catalog_item_unit_name 
                             };

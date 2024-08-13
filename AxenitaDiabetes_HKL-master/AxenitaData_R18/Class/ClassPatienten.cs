@@ -17,21 +17,45 @@ namespace AxenitaData_R18.Class
                     //in Absprache mit Reto so einfügen
                 DateTime startDate = new DateTime(currentYear - 1, 12, 31);
                 DateTime endDate = new DateTime(currentYear + 1, 1, 1);
+
+                //testweise im Auftrag Adrians eingefügt um den Behandlungszeitraum einzugrenten - max. 3 Jahre vor dem aktuellen Jahr sollte die letzte Behandlung stattgefunden haben:
+                DateTime maxTime = new DateTime(currentYear - 3, 12, 31);
+
                 var all_diabetes_patient_guids = patientsWithDiabetesDiagnosis.Select(p => p.PatientId);
-                var diabetes_patients = Data.DatabaseR18.GetHandle().patient.
-                    Where(d =>
-                    d.source_instance_id == source_instance_id && all_diabetes_patient_guids.Contains(d.contact_id)
+
+                //testweise ausblenden Beginn:
+                //var diabetes_patients = Data.DatabaseR18.GetHandle().patient.
+                //    Where(d =>
+                //    d.source_instance_id == source_instance_id && all_diabetes_patient_guids.Contains(d.contact_id)
+                //    );
+                //testweise ausblenden Ende
+
+                //testweise reinnehmen Beginn: 
+                var diabetes_patients = Data.DatabaseR18.GetHandle().patient
+                    .Where(d =>
+                    d.source_instance_id == source_instance_id &&
+                    d.deceased_date == null
                     );
+                //testweise reinnehmen Ende
+
                 var contacts = Data.DatabaseR18.GetHandle().person.
                     Where(d => d.source_instance_id == source_instance_id);
 
                 var all_medis_taken = AxenitaData_R18.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
                 // var therapyHist3 = therapyHist2.Where(d => d.product_atc.StartsWith("A10A") || d.product_atc.StartsWith("A10B"));
+                //patients_with_icpc2_diagnosis.where(d => d.decease != 1); //Verstorbene aus Feld "decease" mit 1 sollen nicht aufgeführt werden
+
+
 
                 var patients_with_icpc2_diagnosis =
                     from dp in diabetes_patients.ToList()
                     join contact in contacts.ToList() on dp.contact_id equals contact.contact_id
                     join dia in patientsWithDiabetesDiagnosis on dp.contact_id equals dia.PatientId
+
+                    //testweise einfügen:
+                                      
+                   join dia2 in Data.DatabaseR18.GetHandle().treatment.Where(t => t.source_instance_id == source_instance_id && t.treatment_date > maxTime) on dp.contact_id equals dia2.patient_id
+
                     select new ClassData.CurrentPatient
                     {
                         databaseType = databaseType,
@@ -48,6 +72,9 @@ namespace AxenitaData_R18.Class
                         Catalog = "ICPC2",
                         DoctorInCharge = dp.main_mandator_id
                     };
+
+
+                //testweise ausblenden Ende
 
                 //var zwischenresult = patients_with_icpc2_diagnosis.ToList();
 
@@ -83,7 +110,9 @@ namespace AxenitaData_R18.Class
                 // Diagnose
                 var patients_with_tc_diagnosis = from inv in Data.DatabaseR18.GetHandle().invoice.Where(d => d.source_instance_id == source_instance_id && d.treatment_from_datetime > startDate && d.treatment_to_datetime < endDate)
                            join invDia in invDia1 on inv.invoice_id equals invDia.invoice_id
-                           join patient2 in Data.DatabaseR18.GetHandle().patient.Where(p => p.source_instance_id == source_instance_id) on inv.patient_id equals patient2.contact_id
+                             //join patient2 in Data.DatabaseR18.GetHandle().patient.Where(p => p.source_instance_id == source_instance_id) on inv.patient_id equals patient2.contact_id //testweise ausblenden
+                           join patient2 in Data.DatabaseR18.GetHandle().patient.Where(p => p.source_instance_id == source_instance_id && p.deceased_date == null) on inv.patient_id equals patient2.contact_id  //testweise einblenden
+
                            join person2 in contacts on inv.patient_id equals person2.contact_id
                            select new ClassData.CurrentPatient
                            {

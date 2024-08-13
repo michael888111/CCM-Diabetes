@@ -33,7 +33,12 @@ namespace AxenitaDiabetes_HKL.Class
             {
                 var patId = patientenListe[i].patientId;
 
-                var searchValues = new string[] { "C09AA0" };
+                //in Absprache mit Adrian ausgeblendet und ersetzt:
+                //var searchValues = new string[] { "C09AA0" };
+                //findMediSetExcelValue(searchValues, "start", "colACE_Hemmer", i, therapyHist2, patId);
+
+                //in Absprache mit Adrian neu eingesetzt weil die Definition erweitert wurde:
+                var searchValues = new string[] { "C09A", "C09B", "C09C", "C09D", "C09X" };
                 findMediSetExcelValue(searchValues, "start", "colACE_Hemmer", i, therapyHist2, patId);
 
                 //searchValues = new string[] { "A10B" };   //in Absprache mit Reto ausgeblendet und ersetzt

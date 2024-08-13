@@ -1,4 +1,4 @@
-﻿// Die T4-Codegenerierung ist für Modell 'C:\Users\mkatschinski\source\repos\HansPeterOtt\AxenitaDiabetes_HKL\AxenitaDiabetes_HKL-master\AxenitaDiabetes_HKL-master\AxenitaData_R18\Data\ModelAxenitaDataR18.edmx' aktiviert. 
+﻿// Die T4-Codegenerierung ist für Modell 'C:\Users\mkatschinski\source\repos\HansPeterOtt\AxenitaDiabetes_HKL_Anpassung biometr Daten\AxenitaDiabetes_HKL-master\AxenitaDiabetes_HKL-master\AxenitaData_R18\Data\ModelAxenitaDataR18.edmx' aktiviert. 
 // Um die Generierung von Legacycode zu aktivieren, ändern Sie den Wert der Designer-Eigenschaft 'Code Generation Strategy'
 // in 'Legacy ObjectContext'. Diese Eigenschaft wird im Eigenschaftenfenster angezeigt, wenn das Modell
 // im Designer geöffnet ist.

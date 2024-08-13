@@ -32,23 +32,53 @@ namespace AxenitaDiabetes_HKL.Class
             }
             for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
             {
+                // // testweise ausgeblendet Start:
+                //   var patId = patientenListe[i].patientId;
+                //      var messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "Gewicht" && d.value!=null).OrderByDescending (o=>o.analyseTime) ;  //testweise ausgeblendet
+                // // var messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "Gewicht" && d.value != null).OrderByDescending(o => o.analyseTime);   //testweise eingeblendet
+                //  if (messwertPatient.Any())
+                //  {
+                //      ClassExcel.setValue("1. Datenerfassung", i, "colGewicht", messwertPatient.First().value); //First
+                //  }
+                ////  testweise ausgeblendet Ende
+
+
+                //Test start - eingefügt
                 var patId = patientenListe[i].patientId;
-                var messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "Gewicht" && d.value!=null).OrderByDescending (o=>o.analyseTime) ;
+                var messwertPatient = messwerte
+                    .Where(d => d.patientId == patId && d.catalogName == "Gewicht" && d.value != "" && d.analyseTime != null)
+                    .OrderByDescending(o => o.analyseTime);
+                //Test Ende 
+
                 if (messwertPatient.Any())
                 {
-                    ClassExcel.setValue("1. Datenerfassung", i, "colGewicht", messwertPatient.First().value);
+                    var latestMesswert = messwertPatient.First(); // Der neueste Eintrag nach analyseTime
+                    ClassExcel.setValue("1. Datenerfassung", i, "colGewicht", latestMesswert.value);
                 }
-                messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "Grösse" && d.value != null).OrderByDescending(o => o.analyseTime);
-                if (messwertPatient.Any())
+           
+
+
+                // messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "Grösse" && d.value != null).OrderBy(o => o.analyseTime).ThenByDescending(o => o.analyseCode); ; //testweise ausgeblendet
+               
+                //Test start - eingefügt
+                var messwertPatientGrösse = messwerte
+                    .Where(d => d.patientId == patId && d.catalogName == "Grösse" && d.value != "" && d.analyseTime != null)
+                    .OrderByDescending(o => o.analyseTime);
+                //Test Ende 
+
+                if (messwertPatientGrösse.Any())
                 {
-                    ClassExcel.setValue("1. Datenerfassung", i, "colBMI_Groesse", messwertPatient.First().value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "colBMI_Groesse", messwertPatientGrösse.First().value);   
                 }
-                var messwertPatient2 = messwerte.Where(d => d.patientId == patId && d.catalogName == "RiskAgla" && d.value != null).OrderBy(o => o.analyseTime);
+
+
+
+                var messwertPatient2 = messwerte.Where(d => d.patientId == patId && d.catalogName == "RiskAgla" || d.catalogName == "HKL Risiko AGLA" && d.value != null).OrderBy(o => o.analyseTime);
                 if (messwertPatient2.Any())
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "colArribaAgla", "Ja");
                 }
-                messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "RiskArriba" && d.value != null).OrderBy(o => o.analyseTime);
+                messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "RiskArriba" || d.catalogName == "HKL Risiko ARRIBA" && d.value != null).OrderBy(o => o.analyseTime);
                 if (messwertPatient.Any())
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "colArribaAgla", "Ja");
@@ -89,21 +119,31 @@ namespace AxenitaDiabetes_HKL.Class
             for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
             {
                 var patId = patientenListe[i].patientId;
-                var messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode == "CCKoMPA") ;
+                //var messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode == "CCKoMPA");     //alte biometrische Daten
+                var messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "Chronic Care Kontrolle durch MPA");     //neue biometrische Daten
                 var totalWerte = 0;
                 if (messwertPatient.Any())
                 {
                     totalWerte = messwertPatient.Count();
+                    if (totalWerte > 0)
+                    {
+                        ClassExcel.setValue("1. Datenerfassung", i, "colKontrolleMPA", totalWerte.ToString());
+                    }
                 }
-                messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode == "CCAndere");
-                if (messwertPatient.Any())
-                {
-                    totalWerte = totalWerte + messwertPatient.Count();
-                }
-                if (totalWerte > 0)
-                {
-                    ClassExcel.setValue("1. Datenerfassung", i, "colKontrolleMPA", totalWerte.ToString());
-                }
+                //   messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode == "CCAndere");    //alte biometrische Daten
+                //  messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode == "Chronic Care Beratung, andere Berufe");    //testweise ausgeblendet, weil dies ins leere geht
+                //  if (messwertPatient.Any())
+                //  {
+                //     totalWerte = totalWerte + messwertPatient.Count();
+                // }
+                //    if (totalWerte > 0)
+                //   {
+                //      ClassExcel.setValue("1. Datenerfassung", i, "colKontrolleMPA", totalWerte.ToString());
+                // }
+
+                //Chronic Care Beratung, andere Berufe
+
+
                 messwertPatient = messwerte.Where(d => d.patientId == patId && (d.catalogName == "Beratung Ernährung" || d.catalogName == "Ernährungsberatung"));
                 if (messwertPatient.Any())
                 {
@@ -116,15 +156,17 @@ namespace AxenitaDiabetes_HKL.Class
                 findMesswertSetExcelValue(searchValues, "equal", "col2RaucherBeratung", i, messwerte, patId,"YesNo");
                 searchValues = new string[] { "Cholesterin" };
                 findMesswertSetExcelValue(searchValues, "start", "colT_Chol_HDL", i, messwerte, patId,"Value");
-                searchValues = new string[] { "Fusskontrolle" };
+                searchValues = new string[] { "Fusskontrolle", "Diabetische Fusskontrolle" };                      //testweise erweitert auf Diabetische Fusskontrolle
                 findMesswertSetExcelValue(searchValues, "contains", "colFuss", i, messwerte, patId, "YesNo");
-                searchValues = new string[] { "LDL-Cholesterin" };
+                searchValues = new string[] { "LDL-Cholesterin" };   
+              //   searchValues = new string[] { "LDL-Cholesterin", "LDL-Cholesterin (Friedewald-Formel)"  };   //testweise verwendet
                 findMesswertSetExcelValue(searchValues, "equal", "colLDL", i, messwerte, patId, "Value");
                 searchValues = new string[] { "Glucose nüchtern" };
                 findMesswertSetExcelValue(searchValues, "equal", "colLaborALAT", i, messwerte, patId, "Yes");
                 searchValues = new string[] { "CK" };
-                findMesswertSetExcelValue(searchValues, "start", "colLaborCK", i, messwerte, patId, "Yes");
-                searchValues = new string[] { "Nikotin" };
+                findMesswertSetExcelValue(searchValues, "start", "colLaborCK", i, messwerte, patId, "Yes");   //testEintrag - steht hier was bei allen oder nur bei biometr?
+                                                                                                              //alt:   searchValues = new string[] { "Nikotinabusus" };   //neu: Nikotingebrauch (0=kein 1= >1Zig/Tag)
+                searchValues = new string[] { "Nikotinabusus" };   //neu: Nikotingebrauch (0=kein 1= >1Zig/Tag)
                 findMesswertSetExcelValue(searchValues, "start", "col2Raucher", i, messwerte, patId, "YesNo");
                 searchValues = new string[] { "Creatinin" };
                 findMesswertSetExcelValue(searchValues, "equal", "colKrea", i, messwerte, patId, "Yes");
@@ -140,7 +182,7 @@ namespace AxenitaDiabetes_HKL.Class
                 searchValues = new string[] { "CREA" , "KREA" };
                 findMesswertAnalyseCodeSetExcelValue(searchValues, "equal", "COL5Kreatinin", i, messwerte, patId, "YesNo");
 
-                searchValues = new string[] { "MIKA", "ACR", "ALBUU", "ALBUSPOT" };
+                searchValues = new string[] { "MIKA", "ACR", "ALBUU", "ALBUSPOT", "ALB" };
                 findMesswertAnalyseCodeSetExcelValue(searchValues, "start", "colMikro", i, messwerte, patId, "YesNo");
 
                 searchValues = new string[] { "MediPlan abgegeben" };
@@ -152,37 +194,102 @@ namespace AxenitaDiabetes_HKL.Class
                 searchValues = new string[] { "Medikationskontrolle: Indikation und Interaktion" };
                 findMesswertSetExcelValue(searchValues, "equal", "colInteraktionsCheck", i, messwerte, patId, "YesNo");
 
-                
+                // Blutdruck_Test neu 2. Versuch  //Blutdruck systolisch (5 Minuten sitzend)
 
-                // Blutdruck
-                messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "BDsyst" || d.analyseCode == "BDdiast" || d.analyseCode == "BDsyst." || d.analyseCode == "BDdiast.")) //"BD syst." und "BD diast." vorläufig testweise rausnehmen ud ..ersetzen
-                    .OrderBy (o=>o.analyseTime).ThenByDescending(o=>o.analyseCode);
+
+                messwertPatient = messwerte
+                .Where(d => d.patientId == patId && (d.catalogName == "Blutdruck diastolisch" || d.catalogName == "Blutdruck systolisch" || d.catalogName == "BD diastolisch" || d.catalogName == "BD systolisch"))
+              //  .Where(d => d.patientId == patId && (d.catalogName == "Blutdruck diastolisch (5 Minuten sitzend)" || d.catalogName == "Blutdruck systolisch (5 Minuten sitzend)" || d.catalogName == "BD diastolisch" || d.catalogName == "BD systolisch"))
+                .OrderByDescending(o => o.analyseTime)
+                .ThenBy(o => o.catalogName == "Blutdruck diastolisch" || o.catalogName == "BD diastolisch" ? 0 : 1)
+               // .ThenBy(o => o.catalogName == "Blutdruck systolisch (5 Minuten sitzend)" || o.catalogName == "Blutdruck diastolisch (5 Minuten sitzend)" ? 0 : 1)
+                .ToList();
                 var messwertPatient2 = messwertPatient.ToList();
-                if (messwertPatient2.Count() > 1)   //1
+                if (messwertPatient2.Count() > 1)
                 {
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS1", messwertPatient2[0].value);
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD1", messwertPatient2[1].value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD1", messwertPatient2[0].value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS1", messwertPatient2[1].value);
                 }
-                if (messwertPatient2.Count() > 3)  //3
+                if (messwertPatient.Count() > 3)
                 {
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS2", messwertPatient2[2].value);
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD2", messwertPatient2[3].value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD2", messwertPatient2[2].value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS2", messwertPatient2[3].value);
                 }
-                if (messwertPatient2.Count() > 5)  //5
+                if (messwertPatient.Count() > 5)
                 {
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS3", messwertPatient2[4].value);
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD3", messwertPatient2[5].value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD3", messwertPatient2[4].value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS3", messwertPatient2[5].value);
                 }
-                if (messwertPatient2.Count() > 6)  // 6    // take last one   //testweise ausgelbendet
-              //   if (messwertPatient2.Count() > 7)  // take last one
-                    {
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS4", messwertPatient2[messwertPatient2.Count - 2].value);
-                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD4", messwertPatient2[messwertPatient2.Count - 1].value);
+                if (messwertPatient.Count() > 7)
+                {
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD4", messwertPatient2[6].value);
+                    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS4", messwertPatient2[7].value);
                 }
+
+
+                // Blutdruck_Test neu 2. Versuch Ende
+
+                // Blutdruck_Test neu 1. Versuch - ausblenden weil Index nicht funktioniert:
+                //messwertPatient = messwerte.Where(d => d.patientId == patId && (d.catalogName == "Blutdruck diastolisch" || d.catalogName == "Blutdruck systolisch" || d.catalogName == "Blutdruck diastolisch" || d.catalogName == "BD systolisch"))
+                //    .OrderByDescending(o => o.analyseTime).OrderByDescending(o => o.catalogName);   //ThenByDescending
+                //var messwertPatient2 = messwertPatient.ToList();
+                //if (messwertPatient2.Count() > 1)   //1
+                //{
+                //    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD1", messwertPatient2[0].value);  //BlutdruckS1
+                //    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS1", messwertPatient2[1].value);  //BlutdruckD1
+                //}
+                //if (messwertPatient2.Count() > 3)  //3
+                //{
+                //    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD2", messwertPatient2[2].value);
+                //    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS2", messwertPatient2[3].value);
+                //}
+                //if (messwertPatient2.Count() > 5)  //5
+                //{
+                //    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD3", messwertPatient2[4].value);
+                //    ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS3", messwertPatient2[5].value);
+                //}
+                //if (messwertPatient2.Count() > 6)  // 6    // take last one   //testweise ausgelbendet
+                //    if (messwertPatient2.Count() > 7)  // take last one
+                //    {
+                //        ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD4", messwertPatient2[messwertPatient2.Count - 2].value);
+                //        ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS4", messwertPatient2[messwertPatient2.Count - 1].value);
+                //    }
+
+                // Blutdruck_Test Ende
+
+
+                //  // Blutdruck_alt:
+                //  messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "BDsyst" || d.analyseCode == "BDdiast" || d.analyseCode == "BDsyst." || d.analyseCode == "BDdiast.")) //"BD syst." und "BD diast." vorläufig testweise rausnehmen ud ..ersetzen
+                //      .OrderByDescending (o=>o.analyseTime).ThenByDescending(o=>o.analyseCode);   //ThenByDescending
+                //  var messwertPatient2 = messwertPatient.ToList();
+                //  if (messwertPatient2.Count() > 1)   //1
+                //  {
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS1", messwertPatient2[0].value);
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD1", messwertPatient2[1].value);
+                //  }
+                //  if (messwertPatient2.Count() > 3)  //3
+                //  {
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS2", messwertPatient2[2].value);
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD2", messwertPatient2[3].value);
+                //  }
+                //  if (messwertPatient2.Count() > 5)  //5
+                //  {
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS3", messwertPatient2[4].value);
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD3", messwertPatient2[5].value);
+                //  }
+                //  if (messwertPatient2.Count() > 6)  // 6    // take last one   //testweise ausgelbendet
+                ////   if (messwertPatient2.Count() > 7)  // take last one
+                //      {
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS4", messwertPatient2[messwertPatient2.Count - 2].value);
+                //      ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD4", messwertPatient2[messwertPatient2.Count - 1].value);
+                //  }
+                //  // Blutdruck_alt_Ende:
+
+
                 // Hb1c
                 if (ClassExcel.namesWithinWorkbook.Contains(",HbWert1,"))   // named range exists in current workbook
                 {
-                    messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode.StartsWith("HbA1", StringComparison.OrdinalIgnoreCase) && d.unitName=="%" && d.value !="").OrderBy(o => o.analyseTime);
+                    messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode.StartsWith("HbA1", StringComparison.OrdinalIgnoreCase) && d.unitName=="%" && d.value !="").OrderByDescending(o => o.analyseTime);
                     messwertPatient2 = messwertPatient.ToList();
                     if (messwertPatient2.Count() > 0) ClassExcel.setValue("1. Datenerfassung", i, "HbWert1", messwertPatient2[0].value);
                     if (messwertPatient2.Count() > 1) ClassExcel.setValue("1. Datenerfassung", i, "HbWert2", messwertPatient2[1].value);
@@ -192,7 +299,10 @@ namespace AxenitaDiabetes_HKL.Class
                 // LDL
                 if (ClassExcel.namesWithinWorkbook.Contains(",LDL_Wert1,"))   // named range exists in current workbook
                 {
-                    messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode == "LDL" && d.value != "").OrderBy(o => o.analyseTime);
+                    //  messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "LDL" || d.analyseCode == "LDLC" ) && d.value != "").OrderByDescending(o => o.analyseTime);  //testweise ausgeblendet
+                      messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "LDL" || d.analyseCode == "LDLC" || d.analyseCode.StartsWith("LDL", StringComparison.OrdinalIgnoreCase)) && d.value != "").OrderByDescending(o => o.analyseTime);  //testweise aufgrund Workshop 25.01.2024 eingeblendet
+
+                   // messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode.StartsWith("LDL", StringComparison.OrdinalIgnoreCase)  && d.value != "").OrderByDescending(o => o.analyseTime); //testweise eingeblendet
                     messwertPatient2 = messwertPatient.ToList();
                     if (messwertPatient2.Count() > 0) ClassExcel.setValue("1. Datenerfassung", i, "LDL_Wert1", messwertPatient2[0].value);
                     if (messwertPatient2.Count() > 1) ClassExcel.setValue("1. Datenerfassung", i, "LDL_Wert2", messwertPatient2[1].value);
@@ -232,9 +342,9 @@ namespace AxenitaDiabetes_HKL.Class
                     if (messwertPatient.Any()) { break; }
                 }
 
-                if (messwertPatient.Any())
+                if (messwertPatient.Any())    //.OrderByDescending (o=>o.analyseTime).ThenByDescending(o=>o.analyseCode);
                 {
-                    messwertPatient.OrderByDescending(o => o.analyseTime);  // take last one
+                    messwertPatient.OrderByDescending(o => o.analyseTime);   // take last one --  
                     if (valueType == "YesNo")
                     {
                         ClassExcel.setValueYesNo("1. Datenerfassung", excelRow, excelColumnName, messwertPatient.ToList()[0].value);

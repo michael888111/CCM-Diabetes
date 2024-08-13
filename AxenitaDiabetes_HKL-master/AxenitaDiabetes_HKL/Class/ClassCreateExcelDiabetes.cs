@@ -21,7 +21,7 @@ namespace AxenitaDiabetes_HKL.Class
         {
             try
             {
-                string startupPath = Environment.CurrentDirectory;  //Folder CurrentDirectory - dort läuft das Programm
+                string startupPath = Environment.CurrentDirectory;  //Folder CurrentDirectory - dort läuft das ProgrammsaveActiveWorkbookAsAndClose
                 string filePath = startupPath + "//Excel//DiabetesDatenStandort2021.xlsm";
                 ClassExcel.startExcelSession();
                 ClassExcel.openWorkbook(filePath);

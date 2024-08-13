@@ -111,8 +111,10 @@ namespace AxenitaData_R18.Class
         {
             var treatment = Data.DatabaseR18.GetHandle().treatment.Where(d => d.source_instance_id == source_instance_id && d.treatment_date.Year == currentYear);
 
-            var accMedBenefit = from acc1 in Data.DatabaseR18.GetHandle().accounted_medical_benefit.Where(d => d.source_instance_id == source_instance_id && d.code == "00.0010")
-                                join trD in treatment on acc1.treatment_id equals trD.treatment_id
+          //  var accMedBenefit = from acc1 in Data.DatabaseR18.GetHandle().accounted_medical_benefit.Where(d => d.source_instance_id == source_instance_id && d.code == "00.0010")
+               var accMedBenefit = from acc1 in Data.DatabaseR18.GetHandle().medical_benefit.Where(d => d.source_instance_id == source_instance_id && d.code == "00.0010")
+
+                                   join trD in treatment on acc1.treatment_id equals trD.treatment_id
                                 select new ClassData.Patient
                                 {
                                     patient_id = (Guid)acc1.patient_id,

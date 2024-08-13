@@ -279,6 +279,7 @@ namespace AxenitaDiabetes_HKL.Class
                               };
                 var s1 = summary.ToList();
 
+                //vorläufig diese Funktion abschalten
                 for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
                 {
                     var patNr = patientenListe[i].patientNr;

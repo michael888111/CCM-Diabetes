@@ -51,8 +51,10 @@ namespace AxenitaDiabetes_HKL.Class
                 if (patienten2[i].gender == "FEMALE") { ClassExcel.setValue2("1. Datenerfassung", i, "colGeschlecht", "weiblich"); }
                 else { ClassExcel.setValue2("1. Datenerfassung", i, "colGeschlecht", "männlich"); }
                 ClassExcel.setValueDate2("1. Datenerfassung", i, "colGebDatum", Convert.ToDateTime(patienten2[i].birthdate));
+
+               
                 if (patienten2[i].deceased != null)
-                {
+               {
                     ClassExcel.setValueDate2("1. Datenerfassung", i, "colVerstorben", Convert.ToDateTime(patienten2[i].deceased));
                 }
             }
