@@ -37,6 +37,7 @@
         <EntityTypeShape EntityType="AxenitaReportProdR18Model.therapy_history_entry" Width="1.5" PointX="20.75" PointY="7.75" IsExpanded="true" />
         <EntityTypeShape EntityType="AxenitaReportProdR18Model.vaccination_history_entry" Width="1.5" PointX="20.75" PointY="15.75" IsExpanded="true" />
         <EntityTypeShape EntityType="AxenitaReportProdR18Model.patient_diagnosis_entry" Width="1.5" PointX="0.75" PointY="21.75" />
+        <EntityTypeShape EntityType="AxenitaReportProdR18Model.contact" Width="1.5" PointX="3.375" PointY="21.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -38,7 +38,7 @@ namespace AxenitaData_R18.Class
                     );
                 //testweise reinnehmen Ende
 
-                var contacts = Data.DatabaseR18.GetHandle().person.
+                var persons = Data.DatabaseR18.GetHandle().person.
                     Where(d => d.source_instance_id == source_instance_id);
 
                 var all_medis_taken = AxenitaData_R18.Class.ClassDiverseWerte.GetMedis(currentYear, source_instance_id);
@@ -49,7 +49,7 @@ namespace AxenitaData_R18.Class
 
                 var patients_with_icpc2_diagnosis =
                     from dp in diabetes_patients.ToList()
-                    join contact in contacts.ToList() on dp.contact_id equals contact.contact_id
+                    join contact in persons.ToList() on dp.contact_id equals contact.contact_id
                     join dia in patientsWithDiabetesDiagnosis on dp.contact_id equals dia.PatientId
 
                     //testweise einfügen:
@@ -113,7 +113,7 @@ namespace AxenitaData_R18.Class
                              //join patient2 in Data.DatabaseR18.GetHandle().patient.Where(p => p.source_instance_id == source_instance_id) on inv.patient_id equals patient2.contact_id //testweise ausblenden
                            join patient2 in Data.DatabaseR18.GetHandle().patient.Where(p => p.source_instance_id == source_instance_id && p.deceased_date == null) on inv.patient_id equals patient2.contact_id  //testweise einblenden
 
-                           join person2 in contacts on inv.patient_id equals person2.contact_id
+                           join person2 in persons on inv.patient_id equals person2.contact_id
                            select new ClassData.CurrentPatient
                            {
                                databaseType = databaseType,
@@ -158,8 +158,11 @@ namespace AxenitaData_R18.Class
         public static List<PatientDiagnosis> GetDiabetesICPC2(string standort, string databaseType, Guid source_instance_id, int currentYear)
         {
             List<string> diabetes_codes = new List<string> { "T89", "T90" };
-            var diabetes_entries = Data.DatabaseR18.GetHandle().patient_diagnosis
+            var diabetes_entries = Data.DatabaseR18.GetHandle().patient_diagnosis                
+                .Where(p => !p.deleted)
                 .Where(p => p.source_instance_id == source_instance_id)
+                .Join(Data.DatabaseR18.GetHandle().contact.Where(c => !c.passive && c.source_instance_id == source_instance_id), pd => pd.patient_id, c => c.id,
+                (pd, c) => pd)
                 .Join(Data.DatabaseR18.GetHandle().patient_diagnosis_entry
                     .Where(pd => pd.catalog_nature =="ICPC2" && pd.source_instance_id == source_instance_id
                         && diabetes_codes.Contains(pd.code)),

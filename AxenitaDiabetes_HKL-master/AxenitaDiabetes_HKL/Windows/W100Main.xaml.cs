@@ -3,6 +3,7 @@ using AxenitaDiabetes_HKL.Models;
 using AxenitaDiabetes_HKL.ViewModel;
 using System;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -20,7 +21,7 @@ namespace AxenitaDiabetes_HKL.Windows
         {
             ClassPointer.w100 = this;
             InitializeComponent();
-            Zentrum.ItemsSource = ClassCreateExcelDiabetes.GetAllCenters();
+            Zentrum.ItemsSource = ClassCreateExcelDiabetes.GetAllCenters().OrderBy(s => s).ToList();
 
         }
 

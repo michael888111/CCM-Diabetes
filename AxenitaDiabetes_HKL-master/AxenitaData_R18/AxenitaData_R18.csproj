@@ -85,6 +85,9 @@
     <Compile Include="Data\billing_treatment.cs">
       <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
     </Compile>
+    <Compile Include="Data\contact.cs">
+      <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>
+    </Compile>
     <Compile Include="Data\DatabaseR18.cs" />
     <Compile Include="Data\examination.cs">
       <DependentUpon>ModelAxenitaDataR18.tt</DependentUpon>

@@ -118,6 +118,18 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="controlled_by_user_id" Type="uniqueidentifier" />
           <Property Name="source_instance_id" Type="uniqueidentifier" Nullable="false" />
         </EntityType>
+        <!--Während der Generierung sind Fehler aufgetreten:
+Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.contact' ist kein Primärschlüssel definiert. Der Schlüssel wurde abgeleitet, und die Definition wurde als schreibgeschützte Tabelle/Sicht erstellt.-->
+        <EntityType Name="contact">
+          <Key>
+            <PropertyRef Name="id" />
+            <PropertyRef Name="passive" />
+            <PropertyRef Name="source_instance_id" />
+          </Key>
+          <Property Name="id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="passive" Type="bit" Nullable="false" />
+          <Property Name="source_instance_id" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
         <EntityType Name="examination">
           <Key>
             <PropertyRef Name="id" />
@@ -695,7 +707,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.billing_contact' ist 
           <Property Name="patient_last_name" Type="varchar" MaxLength="255" />
           <Property Name="patient_birthdate" Type="date" />
           <Property Name="vat_amount" Type="numeric" Precision="18" Scale="0" />
-          <Property Name="total_price_without_vat" Type="numeric" Precision="16" Scale="2" />
+          <Property Name="total_price_without_vat" Type="numeric" Precision="32" Scale="16" />
           <Property Name="source_instance_id" Type="uniqueidentifier" Nullable="false" />
           <Property Name="catalog_name_de" Type="varchar" MaxLength="255" />
           <Property Name="treatment_date" Type="datetime" />
@@ -1245,6 +1257,13 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
     [billing_contact].[valid_till] AS [valid_till], 
     [billing_contact].[source_instance_id] AS [source_instance_id]
     FROM [dbo].[billing_contact] AS [billing_contact]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="contact" EntityType="Self.contact" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [contact].[id] AS [id], 
+    [contact].[passive] AS [passive], 
+    [contact].[source_instance_id] AS [source_instance_id]
+    FROM [dbo].[contact] AS [contact]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="medication_history_entry" EntityType="Self.medication_history_entry" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -2055,7 +2074,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="patient_last_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="patient_birthdate" Type="DateTime" Precision="0" />
           <Property Name="vat_amount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="total_price_without_vat" Type="Decimal" Precision="16" Scale="2" />
+          <Property Name="total_price_without_vat" Type="Decimal" Precision="32" Scale="16" />
           <Property Name="source_instance_id" Type="Guid" Nullable="false" />
           <Property Name="catalog_name_de" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="treatment_date" Type="DateTime" Precision="3" />
@@ -2575,6 +2594,7 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <EntitySet Name="therapy_history_entry" EntityType="Self.therapy_history_entry" />
           <EntitySet Name="vaccination_history_entry" EntityType="Self.vaccination_history_entry" />
           <EntitySet Name="patient_diagnosis_entry" EntityType="AxenitaReportProdR18Model.patient_diagnosis_entry" />
+          <EntitySet Name="contact" EntityType="AxenitaReportProdR18Model.contact" />
         </EntityContainer>
         <EntityType Name="patient_diagnosis_entry">
           <Key>
@@ -2604,6 +2624,16 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
           <Property Name="description_de" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="description_fr" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="description_it" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="source_instance_id" Type="Guid" Nullable="false" />
+        </EntityType>
+        <EntityType Name="contact">
+          <Key>
+            <PropertyRef Name="id" />
+            <PropertyRef Name="passive" />
+            <PropertyRef Name="source_instance_id" />
+          </Key>
+          <Property Name="id" Type="Guid" Nullable="false" />
+          <Property Name="passive" Type="Boolean" Nullable="false" />
           <Property Name="source_instance_id" Type="Guid" Nullable="false" />
         </EntityType>
       </Schema>
@@ -3774,6 +3804,15 @@ Warnung 6002: Für Tabelle/Sicht 'AxenitaReportProdR18.dbo.vaccination_history_e
                 <ScalarProperty Name="catalog_nature" ColumnName="catalog_nature" />
                 <ScalarProperty Name="patient_diagnosis_id" ColumnName="patient_diagnosis_id" />
                 <ScalarProperty Name="patient_diagnosis_entry_id" ColumnName="patient_diagnosis_entry_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="contact">
+            <EntityTypeMapping TypeName="AxenitaReportProdR18Model.contact">
+              <MappingFragment StoreEntitySet="contact">
+                <ScalarProperty Name="source_instance_id" ColumnName="source_instance_id" />
+                <ScalarProperty Name="passive" ColumnName="passive" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

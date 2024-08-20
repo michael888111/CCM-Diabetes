@@ -57,5 +57,6 @@ namespace AxenitaData_R18.Data
         public virtual DbSet<therapy_history_entry> therapy_history_entry { get; set; }
         public virtual DbSet<vaccination_history_entry> vaccination_history_entry { get; set; }
         public virtual DbSet<patient_diagnosis_entry> patient_diagnosis_entry { get; set; }
+        public virtual DbSet<contact> contact { get; set; }
     }
 }
