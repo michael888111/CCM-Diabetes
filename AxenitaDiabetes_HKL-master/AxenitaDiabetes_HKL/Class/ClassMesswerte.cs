@@ -83,8 +83,15 @@ namespace AxenitaDiabetes_HKL.Class
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "colArribaAgla", "Ja");
                 }
-                var searchValues = new string[] { "Auge", "Ophthalmologische Diabeteskontrolle" };
-                findMesswertSetExcelValue(searchValues, "contains", "colAugenuntersuchung", i, messwerte, patId, "YesNo");
+
+                if(patId == Guid.Parse("6A6ED1C4-85C3-5C43-85DD-038AC2072ECB"))
+                {
+
+                }
+
+                var valueEyes = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Ophthalmologische Diabeteskontrolle" || m.catalogName=="Auge"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("colAugenuntersuchung", i, valueEyes, patId);
 
             }
         }
@@ -121,6 +128,7 @@ namespace AxenitaDiabetes_HKL.Class
                 var patId = patientenListe[i].patientId;
                 //var messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode == "CCKoMPA");     //alte biometrische Daten
                 var messwertPatient = messwerte.Where(d => d.patientId == patId && d.catalogName == "Chronic Care Kontrolle durch MPA");     //neue biometrische Daten
+
                 var totalWerte = 0;
                 if (messwertPatient.Any())
                 {
@@ -143,20 +151,19 @@ namespace AxenitaDiabetes_HKL.Class
 
                 //Chronic Care Beratung, andere Berufe
 
+                var valBeratungGewicht = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Beratung Ernährung" || m.catalogName == "Ernährungsberatung"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("colBeratungGewicht", i, valBeratungGewicht, patId);
 
-                messwertPatient = messwerte.Where(d => d.patientId == patId && (d.catalogName == "Beratung Ernährung" || d.catalogName == "Ernährungsberatung"))
-                    //testweise eingefügt:
-                    .OrderByDescending(o => o.analyseTime);
-                if (messwertPatient.Any())
-                {
-                    ClassExcel.setValueYesNo("1. Datenerfassung", i, "colBeratungGewicht", messwertPatient.ToList()[0].value);
-                }
+                var valBeratungBewegung = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Bewegungsberatung"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("colBeratungBewegung", i, valBeratungBewegung, patId);
 
-                var searchValues = new string[] { "Bewegungsberatung" };
-                findMesswertSetExcelValue(searchValues, "equal", "colBeratungBewegung", i, messwerte, patId, "YesNo");
-                searchValues = new string[] { "Nikotinberatung" };
-                findMesswertSetExcelValue(searchValues, "equal", "col2RaucherBeratung", i, messwerte, patId, "YesNo");
-                searchValues = new string[] { "Cholesterin" };
+                var valBeratungNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinberatung"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("col2RaucherBeratung", i, valBeratungNikotin, patId);
+
+                var searchValues = new string[] { "Cholesterin" };
                 findMesswertSetExcelValue(searchValues, "start", "colT_Chol_HDL", i, messwerte, patId, "Value");
 
 
@@ -166,19 +173,9 @@ namespace AxenitaDiabetes_HKL.Class
 
                 //testweise einblenden:
 
-                messwertPatient = messwerte.Where(d => d.patientId == patId && (d.catalogName == "Diabetische Fusskontrolle" || d.catalogName == "Fusskontrolle"))
-                   //testweise eingefügt:
-                   .OrderByDescending(o => o.analyseTime).ThenBy(o => o.catalogName);   //
-                                                                                        //testweise einfügen:
-                if (messwertPatient != null)
-                {
-                    //testweise ausblenden:
-                    if (messwertPatient.Any())
-                    {
-                        ClassExcel.setValueYesNo("1. Datenerfassung", i, "colFuss", messwertPatient.ToList()[0].value);
-                    }
-                }
 
+                var valueFuss = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Diabetische Fusskontrolle" || m.catalogName.Contains("Fusskontrolle"))).Select(m => m.value).ToList();
+                SetYesNoEmpty("colFuss", i, valueFuss, patId);
 
 
                 searchValues = new string[] { "LDL-Cholesterin" };
@@ -189,8 +186,14 @@ namespace AxenitaDiabetes_HKL.Class
                 searchValues = new string[] { "CK" };
                 findMesswertSetExcelValue(searchValues, "start", "colLaborCK", i, messwerte, patId, "Yes");   //testEintrag - steht hier was bei allen oder nur bei biometr?
                                                                                                               //alt:   searchValues = new string[] { "Nikotinabusus" };   //neu: Nikotingebrauch (0=kein 1= >1Zig/Tag)
-                searchValues = new string[] { "Nikotinabusus" };   //neu: Nikotingebrauch (0=kein 1= >1Zig/Tag)
-                findMesswertSetExcelValue(searchValues, "start", "col2Raucher", i, messwerte, patId, "YesNo");
+
+
+
+                var valNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinabusus"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("col2Raucher", i, valNikotin, patId);
+
+
                 searchValues = new string[] { "Creatinin" };
                 findMesswertSetExcelValue(searchValues, "equal", "colKrea", i, messwerte, patId, "Yes");
                 searchValues = new string[] { "ALAT", "ASAT" };
@@ -202,20 +205,27 @@ namespace AxenitaDiabetes_HKL.Class
                 searchValues = new string[] { "Endorganschaden" };
                 findMesswertSetExcelValue(searchValues, "equal", "colOrgSchaden", i, messwerte, patId, "Yes");
 
-                searchValues = new string[] { "CREA", "KREA" };
-                findMesswertAnalyseCodeSetExcelValue(searchValues, "equal", "COL5Kreatinin", i, messwerte, patId, "YesNo");
+                var valKreatinin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "KREA" || m.catalogName == "CREA"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("COL5Kreatinin", i, valKreatinin, patId);
+
 
                 searchValues = new string[] { "MIKA", "ACR", "ALBUU", "ALBUSPOT", "ALB" };
                 findMesswertAnalyseCodeSetExcelValue(searchValues, "start", "colMikro", i, messwerte, patId, "YesNo");
 
-                searchValues = new string[] { "MediPlan abgegeben" };
-                findMesswertSetExcelValue(searchValues, "equal", "colMediblatt", i, messwerte, patId, "YesNo");
+
+
+                var valMediPlan = messwerte.Where(m => m.patientId == patId && (m.catalogName == "MediPlan abgegeben"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("colMediblatt", i, valMediPlan, patId);
 
                 searchValues = new string[] { "1 Minute Sit to Stand Test" };
                 findMesswertSetExcelValue(searchValues, "equal", "col1MinStS", i, messwerte, patId, "");
 
-                searchValues = new string[] { "Medikationskontrolle: Indikation und Interaktion" };
-                findMesswertSetExcelValue(searchValues, "equal", "colInteraktionsCheck", i, messwerte, patId, "YesNo");
+                var valInterCheck = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Medikationskontrolle: Indikation und Interaktion"))
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("colInteraktionsCheck", i, valInterCheck, patId);
+                
 
                 // Blutdruck_Test neu 3. Versuch - läuft nicht richtig:
                 // messwertPatient = messwerte
@@ -441,6 +451,15 @@ namespace AxenitaDiabetes_HKL.Class
 
             }
         }
+
+
+
+        private static void SetYesNoEmpty(string columnName, int excelRow, List<string> values, Guid patId)
+        {
+            var value = values.Contains("1") ? "Ja" : values.Contains("0") ? "Nein" : "";
+            ClassExcel.setValue("1. Datenerfassung", excelRow, columnName, value);
+        }
+
         private static void findMesswertSetExcelValue(string[] catalogName, string compareType, string excelColumnName, int excelRow, List<ClassData.Messwerte> messwerte, Guid patId, string valueType)
         {
             if (excelColumnName == "colAcr_Mika")
@@ -475,9 +494,6 @@ namespace AxenitaDiabetes_HKL.Class
                 {
 
 
-                    messwertPatient.OrderByDescending(o => o.analyseTime);   // take last one --  
-
-                    // messwertPatient.OrderBy(o => o.analyseTime).ThenBy(o => o.analyseCode);    // take last one --  
                     if (valueType == "YesNo")
                     {
                         ClassExcel.setValueYesNo("1. Datenerfassung", excelRow, excelColumnName, messwertPatient.ToList()[0].value);
