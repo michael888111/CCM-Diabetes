@@ -284,22 +284,34 @@ namespace AxenitaDiabetes_HKL.Class
                 //vorläufig einblenden:
 
                 //Blutdruck neu:
-                messwertPatient = messwerte
+                var systolisch =  messwerte
                .Where(d => d.patientId == patId &&
-               (d.catalogName == "Blutdruck systolisch" ||
-                d.catalogName == "Blutdruck diastolisch" //||
-                                                         //  d.catalogName == "BD systolisch" ||                          // die Oder-Funktion BD Systolisch muss raus - sie gilt nicht mehr!!!!!!
-                                                         //  d.catalogName == "BD diastolisch"
-              ))
-               .OrderByDescending(o => o.analyseTime)  // Sortiert nach Analysezeit, neueste Messung zuerst
-                                                       // .ThenBy(o => o.catalogName == "Blutdruck systolisch" || o.catalogName == "BD systolisch" ? 0 : 1)  // Systolisch zuerst  
-                                                       // .ThenBy(o => o.catalogName == "Blutdruck diastolisch" || o.catalogName == "BD diastolisch" ? 0 : 1)  // Diastolisch danach
-               .ThenBy(o => o.catalogName == "Blutdruck systolisch" || o.catalogName == "Blutdruck diastolisch" ? 0 : 1)  // Systolisch zuerst  
-
-
+               (d.catalogName == "Blutdruck systolisch" || d.catalogName == "BD systolisch"))
+               //.Where(d => d.value != "")
+               .OrderByDescending(o => o.analyseTime)
+               .ToList();
+                var diastolisch = messwerte
+               .Where(d => d.patientId == patId &&
+               (d.catalogName == "Blutdruck diastolisch" || d.catalogName == "BD diastolisch"))
+               //.Where(d => d.value != "")
+               .OrderByDescending(o => o.analyseTime)
                .ToList();
 
-                var messwertPatient2 = messwertPatient.ToList();
+                var maxSystolisch = Math.Min(systolisch.Count, 4);
+                var maxDiastolisch = Math.Min(diastolisch.Count, 4);
+
+                for(int index_systolisch = 0; index_systolisch < maxSystolisch; index_systolisch++)
+                {
+                    var index = index_systolisch + 1;
+                    ClassExcel.setValue("1. Datenerfassung", i, $"BlutdruckS{index}", systolisch[index_systolisch].value);
+                }
+                for (int index_diastolisch = 0; index_diastolisch < maxDiastolisch; index_diastolisch++)
+                {
+                    var index = index_diastolisch + 1;
+                    ClassExcel.setValue("1. Datenerfassung", i, $"BlutdruckD{index}", diastolisch[index_diastolisch].value);
+                }
+
+                /*var messwertPatient2 = messwertPatient.ToList();
                 if (messwertPatient2.Count() > 1) //>1
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS1", messwertPatient2[0].value);
@@ -319,7 +331,7 @@ namespace AxenitaDiabetes_HKL.Class
                 {
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckS4", messwertPatient2[6].value);
                     ClassExcel.setValue("1. Datenerfassung", i, "BlutdruckD4", messwertPatient2[7].value);
-                }
+                }*/
 
                 //vorläufig einblenden - Ende
                 //3. Versuch Ende 
@@ -429,7 +441,7 @@ namespace AxenitaDiabetes_HKL.Class
                 if (ClassExcel.namesWithinWorkbook.Contains(",HbWert1,"))   // named range exists in current workbook
                 {
                     messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode.StartsWith("HbA1", StringComparison.OrdinalIgnoreCase) && d.unitName == "%" && d.value != "").OrderByDescending(o => o.analyseTime);
-                    messwertPatient2 = messwertPatient.ToList();
+                    var messwertPatient2 = messwertPatient.ToList();
                     if (messwertPatient2.Count() > 0) ClassExcel.setValue("1. Datenerfassung", i, "HbWert1", messwertPatient2[0].value);
                     if (messwertPatient2.Count() > 1) ClassExcel.setValue("1. Datenerfassung", i, "HbWert2", messwertPatient2[1].value);
                     if (messwertPatient2.Count() > 2) ClassExcel.setValue("1. Datenerfassung", i, "HbWert3", messwertPatient2[2].value);
@@ -442,7 +454,7 @@ namespace AxenitaDiabetes_HKL.Class
                     messwertPatient = messwerte.Where(d => d.patientId == patId && (d.analyseCode == "LDL" || d.analyseCode == "LDLC" || d.analyseCode.StartsWith("LDL", StringComparison.OrdinalIgnoreCase)) && d.value != "").OrderByDescending(o => o.analyseTime);  //testweise aufgrund Workshop 25.01.2024 eingeblendet
 
                     // messwertPatient = messwerte.Where(d => d.patientId == patId && d.analyseCode.StartsWith("LDL", StringComparison.OrdinalIgnoreCase)  && d.value != "").OrderByDescending(o => o.analyseTime); //testweise eingeblendet
-                    messwertPatient2 = messwertPatient.ToList();
+                    var messwertPatient2 = messwertPatient.ToList();
                     if (messwertPatient2.Count() > 0) ClassExcel.setValue("1. Datenerfassung", i, "LDL_Wert1", messwertPatient2[0].value);
                     if (messwertPatient2.Count() > 1) ClassExcel.setValue("1. Datenerfassung", i, "LDL_Wert2", messwertPatient2[1].value);
                     if (messwertPatient2.Count() > 2) ClassExcel.setValue("1. Datenerfassung", i, "LDL_Wert3", messwertPatient2[2].value);
