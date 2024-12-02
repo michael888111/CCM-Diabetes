@@ -30,6 +30,7 @@ namespace AxenitaDiabetes_HKL.Class
             {
                 messwerte = AxenitaData_R15.Class.ClassMesswerte.GetMesswerteLetzten2Jahre(currentYear, source_instance_id);
             }
+
             for (int i = 0; i < patientenListe.Count; i++)   // patienten loop
             {
                 // // testweise ausgeblendet Start:
@@ -84,14 +85,20 @@ namespace AxenitaDiabetes_HKL.Class
                     ClassExcel.setValue("1. Datenerfassung", i, "colArribaAgla", "Ja");
                 }
 
-                if(patId == Guid.Parse("6A6ED1C4-85C3-5C43-85DD-038AC2072ECB"))
-                {
+            // nur für Testzwecke:
+           //     if(patId == Guid.Parse("6A6ED1C4-85C3-5C43-85DD-038AC2072ECB"))
+           //     {
 
-                }
+            //       }
 
                 var valueEyes = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Ophthalmologische Diabeteskontrolle" || m.catalogName=="Auge"))
                     .Select(m => m.value).ToList();
                 SetYesNoEmpty("colAugenuntersuchung", i, valueEyes, patId);
+
+                //gem. Reto soll künftig Nikotinabusus Auswertungsjahr + VJ sein - dh. Verlegung innert 2 Jahre:
+                var valNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinabusus"))  //Soll: Auswertungsjahr + VJ
+                    .Select(m => m.value).ToList();
+                SetYesNoEmpty("col2Raucher", i, valNikotin, patId);
 
             }
         }
@@ -159,7 +166,7 @@ namespace AxenitaDiabetes_HKL.Class
                     .Select(m => m.value).ToList();
                 SetYesNoEmpty("colBeratungBewegung", i, valBeratungBewegung, patId);
 
-                var valBeratungNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinberatung"))
+                var valBeratungNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinberatung"))   //Soll: Auswertungsjahr
                     .Select(m => m.value).ToList();
                 SetYesNoEmpty("col2RaucherBeratung", i, valBeratungNikotin, patId);
 
@@ -188,28 +195,36 @@ namespace AxenitaDiabetes_HKL.Class
                                                                                                               //alt:   searchValues = new string[] { "Nikotinabusus" };   //neu: Nikotingebrauch (0=kein 1= >1Zig/Tag)
 
 
+                //gem. Reto soll künftig Nikotinabusus Auswertungsjahr + VJ sein - dh. Verlegung innert 2 Jahre:
+             //   var valNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinabusus"))  //Soll: Auswertungsjahr + VJ
+             //       .Select(m => m.value).ToList();
+             //   SetYesNoEmpty("col2Raucher", i, valNikotin, patId);
 
-                var valNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinabusus"))
+
+                if(patId == Guid.Parse("FE62595E-ABC2-5B27-9906-68513ECB13F7"))
+                {
+                   
+                }
+
+                var creatinin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Creatinin"))
                     .Select(m => m.value).ToList();
-                SetYesNoEmpty("col2Raucher", i, valNikotin, patId);
+                SetYesIfNotEmpty("COL5Kreatinin", i, creatinin);
 
-
-                searchValues = new string[] { "Creatinin" };
-                findMesswertSetExcelValue(searchValues, "equal", "colKrea", i, messwerte, patId, "Yes");
                 searchValues = new string[] { "ALAT", "ASAT" };
                 findMesswertSetExcelValue(searchValues, "contains", "colGlu", i, messwerte, patId, "Value");
                 searchValues = new string[] { "ACR", "MIKA" };
                 findMesswertSetExcelValue(searchValues, "equal", "colAcr_Mika", i, messwerte, patId, "Yes");
 
-                //neu eingefügt OrgSchaden:
+                //neu eingefügt OrgSchaden: //gem. Reto muss dies ebenfalls id aktuelle Jahr + VJ verlegtwerden --> noch offen
                 searchValues = new string[] { "Endorganschaden" };
                 findMesswertSetExcelValue(searchValues, "equal", "colOrgSchaden", i, messwerte, patId, "Yes");
 
-                var valKreatinin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "KREA" || m.catalogName == "CREA"))
-                    .Select(m => m.value).ToList();
-                SetYesNoEmpty("COL5Kreatinin", i, valKreatinin, patId);
+                //testweise ausgeblendet:
+             //   var valKreatinin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "KREA" || m.catalogName == "CREA" || m.catalogName == "Creatinin"))
+             //       .Select(m => m.value).ToList();
+             //   SetYesNoEmpty("COL5Kreatinin", i, valKreatinin, patId);
 
-
+ 
                 searchValues = new string[] { "MIKA", "ACR", "ALBUU", "ALBUSPOT", "ALB" };
                 findMesswertAnalyseCodeSetExcelValue(searchValues, "start", "colMikro", i, messwerte, patId, "YesNo");
 
@@ -464,9 +479,15 @@ namespace AxenitaDiabetes_HKL.Class
             }
         }
 
+        private static void SetYesIfNotEmpty(string columnName, int excelRow, List<string> values)
+        {
+            var value = values.Any(x => !string.IsNullOrEmpty(x)) ? "Ja" : "";
+            ClassExcel.setValue("1. Datenerfassung", excelRow, columnName, value);
+        }
 
 
-        private static void SetYesNoEmpty(string columnName, int excelRow, List<string> values, Guid patId)
+        //neu vom 18.11.2024:
+        private static void SetYesNoEmpty(string columnName, int excelRow, List<string> values, Guid id)
         {
             var value = values.Contains("1") ? "Ja" : values.Contains("0") ? "Nein" : "";
             ClassExcel.setValue("1. Datenerfassung", excelRow, columnName, value);
