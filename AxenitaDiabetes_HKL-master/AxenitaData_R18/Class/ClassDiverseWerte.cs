@@ -99,7 +99,13 @@ namespace AxenitaData_R18.Class
         }
         public static IQueryable<Data.patient_insurance_reference> GetInsurance(Guid source_instance_id)
         {
-            var patIns = Data.DatabaseR18.GetHandle().patient_insurance_reference.Where(d => d.source_instance_id == source_instance_id);
+            //testweise ausgeblendet:
+            //  var patIns = Data.DatabaseR18.GetHandle().patient_insurance_reference.Where(d => d.source_instance_id == source_instance_id );
+            //testweise eingeblendet:
+            var patIns = Data.DatabaseR18.GetHandle().patient_insurance_reference.Where(d => d.source_instance_id == source_instance_id 
+            && d.health_insurance_law.StartsWith("KVG") // Selektion gem. Reto nur via KVG - nicht VVG || d.health_insurance_law.StartsWith("VVG")
+            
+            );
             return patIns;
         }
         public static IQueryable<Data.organization> GetOrganization(Guid source_instance_id)

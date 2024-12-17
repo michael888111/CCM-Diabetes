@@ -226,7 +226,7 @@ namespace AxenitaDiabetes_HKL.Class
                 {
                     var patId = patientenListe[i].patientId;
                     var patDetail = from patIns1 in patIns.Where(d => d.patient_id == patId)
-                                    join org1 in org on patIns1.guarantor_id equals org1.organization_id
+                                   join org1 in org on patIns1.guarantor_id equals org1.organization_id 
                                     select new
                                     {
                                         org1.company_name,
