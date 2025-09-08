@@ -108,6 +108,8 @@ namespace AxenitaDiabetes_HKL.Class
                     .Select(m => m.value).ToList();
                 SetYesNoEmpty("colAugenuntersuchung", i, valueEyes, patId);
 
+
+
                 //gem. Reto soll künftig Nikotinabusus Auswertungsjahr + VJ sein - dh. Verlegung innert 2 Jahre:
                 var valNikotin = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Nikotinabusus"))  //Soll: Auswertungsjahr + VJ
                     .Select(m => m.value).ToList();
@@ -188,14 +190,22 @@ namespace AxenitaDiabetes_HKL.Class
 
 
                 //testweise ausblenden:
-                // searchValues = new string[] { "Fusskontrolle", "Diabetische Fusskontrolle" };                      //   Diabetische Fusskontrolle testweise erweitert auf Diabetische Fusskontrolle
+                // searchValues = new string[] { "Fusskontrolle", "Diabetische Fusskontrolle", "" };                      //   Diabetische Fusskontrolle testweise erweitert auf Diabetische Fusskontrolle
                 //findMesswertSetExcelValue(searchValues, "contains", "colFuss", i, messwerte, patId, "YesNo");
 
                 //testweise einblenden:
 
 
-                var valueFuss = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Diabetische Fusskontrolle" )).Select(m => m.value).ToList();  //ex:|| m.catalogName.Contains("Fusskontrolle")
-                SetYesNoEmpty("colFuss", i, valueFuss, patId);
+               // var valueFuss = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Diabetische Fusskontrolle" | m.catalogName == "Diabetes Fusskontrolle")).Select(m => m.value).ToList();  //ex:|| m.catalogName.Contains("Fusskontrolle")
+              //  SetYesNoEmpty("colFuss", i, valueFuss, patId);
+
+               var valueFuss = messwerte.Where(m => m.patientId == patId && (m.catalogName == "Diabetische Fusskontrolle" || m.catalogName == "Diabetes Fusskontrolle"))
+                .Select(m => m.value).ToList();
+                SetYesIfNotEmpty("colFuss", i, valueFuss);
+
+          
+              
+
 
 
                 searchValues = new string[] { "LDL-Cholesterin" };
@@ -401,6 +411,8 @@ namespace AxenitaDiabetes_HKL.Class
                         ClassExcel.setValue("1. Datenerfassung", i, $"LDL_Wert{index}", messwertPatient4[index_systolisch2].value);
 
                     }
+
+
           
 
 
