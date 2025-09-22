@@ -163,9 +163,9 @@ namespace AxenitaData_R18.Class
                 .Where(p => p.source_instance_id == source_instance_id)
                 //testweise eingefügt:
                 .Where(p => p.patient_diagnosis_list_type == "DIAGNOSIS")
-                //Test Ende
+                //Test Ende            
                 .Join(Data.DatabaseR18.GetHandle().contact.Where(c => !c.passive && c.source_instance_id == source_instance_id), pd => pd.patient_id, c => c.id,
-                (pd, c) => pd)
+                (pd, c) => pd)                         
                 .Join(Data.DatabaseR18.GetHandle().patient_diagnosis_entry
                     .Where(pd => pd.catalog_nature =="ICPC2" && pd.source_instance_id == source_instance_id
                         && diabetes_codes.Contains(pd.code)),
