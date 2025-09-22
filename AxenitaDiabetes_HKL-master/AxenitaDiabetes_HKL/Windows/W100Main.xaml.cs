@@ -20,7 +20,6 @@ namespace AxenitaDiabetes_HKL.Windows
         private string msgStatus;
         public W100Main()
         {
-            Debug.WriteLine("Test");
             ClassPointer.w100 = this;
             InitializeComponent();
             Zentrum.ItemsSource = ClassCreateExcelDiabetes.GetAllCenters().OrderBy(s => s).ToList();
